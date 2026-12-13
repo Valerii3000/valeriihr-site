@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо: HR-портал холдингу</title>
+<meta name="claude:search" content="Інтерактивна демо-версія HR-порталу холдингу на вигаданих даних. Відвідувач перемикає вкладки огляду, працівників, оргструктури, фонду оплати праці, погоджень і випробувального терміну, шукає працівників і відкриває їхні картки. Схоже на корпоративну HRIS-панель керування.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--nav:#0f1a33;--nav2:#16244a;--bg:#f3f5fa;--card:#fff;--ink:#16203a;--mute:#69748c;--line:#e3e8f0;--blue:#3a6df0;--teal:#14b8a6;--amber:#f59e0b;--red:#e5484d;--green:#16a34a;--violet:#7c3aed}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:14px/1.5 Inter,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer}
+.top{background:#000;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 18px;font-size:13px;flex-wrap:wrap}
+.top a{color:#FFBD59;font-weight:700;text-decoration:none}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 38px)}
+aside{background:var(--nav);color:#c8d2ea;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;gap:10px;align-items:center;color:#fff;font-weight:800;letter-spacing:.5px;margin:0 6px 22px}
+.brand i{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#3a6df0,#14b8a6);display:grid;place-items:center;font-style:normal}
+.lbl{font-size:11px;color:#6f7ea6;margin:14px 8px 6px;font-weight:600}
+.tab{background:none;border:0;color:inherit;text-align:left;padding:10px 12px;border-radius:9px;display:flex;justify-content:space-between;align-items:center;min-height:42px}
+.tab:hover{background:var(--nav2)}
+.tab.on{background:#22346a;color:#fff;box-shadow:inset 3px 0 0 #5b8cff}
+.tab b{font-size:11px;background:#2b3d72;border-radius:999px;padding:1px 8px}
+.side-note{margin-top:auto;font-size:12px;color:#8090b8;background:#14204180;border-radius:10px;padding:12px}
+main{padding:22px 26px 40px}
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.hdr small{color:var(--mute);font-weight:600}
+.hdr h1{margin:2px 0 0;font-size:26px;letter-spacing:-.3px}
+.sel{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;min-height:42px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.k{background:var(--card);border-radius:14px;padding:14px 16px;border-top:3px solid var(--c,var(--blue));box-shadow:0 1px 2px #0000000d}
+.k span{color:var(--mute);font-size:12px;font-weight:600}
+.k b{display:block;font-size:24px;margin:2px 0}
+.k em{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+.card{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px #0000000d}
+.card h3{margin:0 0 12px;font-size:12px;letter-spacing:.6px;color:#3b4766;font-weight:800}
+.row{margin-bottom:11px}
+.row div{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+.bar{height:8px;background:#eef1f6;border-radius:9px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:9px;transition:width .6s}
+.q{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q small{color:var(--mute);display:block}
+.st{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.st.w{background:#ede9fe;color:var(--violet)}.st.ok{background:#dcfce7;color:var(--green)}.st.no{background:#fee2e2;color:var(--red)}.st.y{background:#fef3c7;color:#b45309}
+.acts{display:flex;gap:6px}
+.acts button{border:0;border-radius:8px;min-height:32px;padding:0 10px;font-weight:700;font-size:12px}
+.ap{background:#dcfce7;color:var(--green)}.rj{background:#fee2e2;color:var(--red)}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;flex:none}
+.pt{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.pt:first-of-type{border-top:0}
+.pt div{flex:1}.pt small{color:var(--mute);display:block}
+.days{font-weight:800;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:700;padding:10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line)}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f6f8fd}
+.who{display:flex;gap:10px;align-items:center}.who small{color:var(--mute);display:block}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1;min-width:200px}
+.scroll{overflow-x:auto;border-radius:14px;box-shadow:0 1px 2px #0000000d}
+.org{display:flex;flex-direction:column;align-items:center;gap:18px}
+.ceo{background:var(--nav);color:#fff;border-radius:14px;padding:12px 20px;text-align:center}
+.deps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;width:100%}
+.dep{background:#fff;border-radius:14px;padding:12px;border-top:3px solid var(--c)}
+.dep h4{margin:0 0 8px;font-size:13px}
+.mem{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:12.5px;cursor:pointer;border-radius:8px}
+.mem:hover{background:#f3f6fc}.mem .av{width:26px;height:26px;font-size:10px}
+.mem small{display:block;color:var(--mute);font-size:11px}
+.vac{border:1.5px dashed #c5cde0;color:var(--mute);border-radius:8px;padding:5px 8px;font-size:12px;margin-top:4px}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;box-shadow:-20px 0 60px #0f1a3340;transform:translateX(105%);transition:transform .3s;z-index:20;padding:22px;overflow:auto}
+.drawer.on{transform:none}
+.drawer .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border:0;border-radius:50%;background:#eef1f6;font-size:18px}
+.ph{display:flex;gap:14px;align-items:center;margin:8px 0 16px}.ph .av{width:58px;height:58px;font-size:18px}
+.ph h2{margin:0;font-size:20px}.ph small{color:var(--mute)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 16px}dt{color:var(--mute)}dd{margin:0;font-weight:600}
+.hist{border-left:2px solid var(--line);padding-left:14px}
+.hist p{margin:0 0 10px;position:relative}.hist p::before{content:"";position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.hist small{color:var(--mute);display:block}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--nav);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;transition:transform .3s;z-index:30}
+.toast.on{transform:translateX(-50%)}
+.view{display:none}.view.on{display:block}
+.fot .rowf{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.stack{display:flex;height:18px;border-radius:6px;overflow:hidden;background:#eef1f6}
+.stack i{display:block;height:100%}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bur{display:none}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:1fr 1fr}.deps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{flex-direction:row;overflow-x:auto;padding:10px;gap:6px}.brand,.lbl,.side-note{display:none}.tab{white-space:nowrap;flex:none}.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.deps{grid-template-columns:1fr 1fr}main{padding:16px}.fot .rowf{grid-template-columns:1fr;gap:4px}.hide-m{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><span>Демо-версія HR-порталу · усі люди й цифри вигадані</span><a href="index.html">← Повернутися на сайт Валерія Кузьмінського</a></div>
+<div class="app">
+<aside>
+  <div class="brand"><i>HR</i>HOLDING · HR</div>
+  <div class="lbl">Розділи</div>
+  <button class="tab on" data-v="ov">◧ Огляд</button>
+  <button class="tab" data-v="emp">☰ Працівники <b id="cEmp"></b></button>
+  <button class="tab" data-v="org">◫ Оргструктура</button>
+  <button class="tab" data-v="fot">₴ ФОП і вартість</button>
+  <button class="tab" data-v="apr">✎ Погодження <b id="cApr"></b></button>
+  <button class="tab" data-v="prob">◷ Випробувальний термін</button>
+  <div class="side-note">Портал оновлюється автоматично з реєстру персоналу, штатного розпису та службових записок.</div>
+</aside>
+<main>
+  <div class="hdr"><div><small id="sub">Холдинг · грудень 2026</small><h1 id="ttl">Людський капітал холдингу</h1></div>
+    <select class="sel" id="dir" aria-label="Напрям"><option value="">Усі напрями</option></select></div>
+
+  <section class="view on" id="v-ov">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="card"><h3>ЧИСЕЛЬНІСТЬ VS ШТАТНИЙ РОЗПИС</h3><div id="hc"></div></div>
+      <div class="card"><h3>ЧЕРГА ПОГОДЖЕНЬ</h3><div id="qmini"></div></div>
+      <div class="card"><h3>ВИПРОБУВАЛЬНИЙ ТЕРМІН · 30 ДНІВ</h3><div id="pmini"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-emp">
+    <div class="tools"><input class="sel" id="q" placeholder="Пошук: ПІБ або посада" aria-label="Пошук"><select class="sel" id="stf" aria-label="Статус"><option value="">Усі статуси</option><option>Працює</option><option>Випробувальний</option><option>Відпустка</option></select></div>
+    <div class="scroll"><table><thead><tr><th data-s="n">Працівник</th><th data-s="d">Напрям</th><th data-s="g" class="hide-m">Грейд</th><th data-s="t" class="hide-m">Стаж</th><th data-s="s">ЗП, ₴</th><th>Статус</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+
+  <section class="view" id="v-org"><div class="org"><div class="ceo"><b>Ігор Остапенко</b><br><small>Генеральний директор</small></div><div class="deps" id="deps"></div></div></section>
+
+  <section class="view" id="v-fot"><div class="card fot"><h3>ФОП ЗА НАПРЯМАМИ · ПЛАН VS ФАКТ, ТИС. ₴ / МІС</h3><div id="fotb"></div><div class="legend"><span><i style="background:var(--blue)"></i>Факт</span><span><i style="background:#c9d6fb"></i>Резерв до плану</span><span><i style="background:var(--red)"></i>Перевищення</span></div></div></section>
+
+  <section class="view" id="v-apr"><div class="card"><h3>СЛУЖБОВІ ЗАПИСКИ НА ПОГОДЖЕННІ</h3><div id="qfull"></div></div></section>
+
+  <section class="view" id="v-prob"><div class="card"><h3>ПРАЦІВНИКИ НА ВИПРОБУВАЛЬНОМУ ТЕРМІНІ</h3><div id="pfull"></div></div></section>
+</main>
+</div>
+<div class="drawer" id="drw" role="dialog" aria-label="Картка працівника"><button class="x" id="dx" aria-label="Закрити">✕</button><div id="dcont"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const D=[['Фінанси','#3a6df0',8],['Продажі','#14b8a6',8],['Виробництво','#f59e0b',9],['HR та адмін','#7c3aed',4],['IT','#e5484d',5]];
+const C=Object.fromEntries(D.map(d=>[d[0],d[1]]));
+const P=[['Олена Мороз','Фінансовий директор','Фінанси','Head',92000,51,'Працює'],['Андрій Сидоренко','Головний бухгалтер','Фінанси','Lead',68000,38,'Працює'],['Ірина Левченко','Економіст','Фінанси','Middle',42000,14,'Працює'],['Тарас Гончар','Казначей','Фінанси','Middle',39000,2,'Випробувальний'],['Ольга Кравчук','Бухгалтер','Фінанси','Junior',29000,26,'Відпустка'],['Максим Білик','Бухгалтер','Фінанси','Junior',28000,9,'Працює'],['Наталія Петренко','Аналітик','Фінанси','Middle',45000,19,'Працює'],['Денис Гончаренко','Комерційний директор','Продажі','Head',95000,44,'Працює'],['Юлія Савенко','Key Account Manager','Продажі','Senior',61000,30,'Працює'],['Роман Яковенко','Менеджер з продажу','Продажі','Middle',38000,11,'Працює'],['Софія Зайченко','Менеджер з продажу','Продажі','Middle',37000,1,'Випробувальний'],['Артем Дорошенко','Менеджер з продажу','Продажі','Junior',30000,7,'Працює'],['Вікторія Демченко','Маркетолог','Продажі','Middle',41000,16,'Працює'],['Павло Ковальчук','Менеджер ЗЕД','Продажі','Senior',56000,23,'Працює'],['Сергій Кушнір','Директор з виробництва','Виробництво','Head',98000,60,'Працює'],['Олег Марченко','Начальник цеху','Виробництво','Lead',64000,41,'Працює'],['Віталій Романюк','Інженер-технолог','Виробництво','Senior',55000,28,'Працює'],['Ігор Остапчук','Майстер зміни','Виробництво','Middle',40000,2,'Випробувальний'],['Микола Захарченко','Оператор лінії','Виробництво','Junior',27000,13,'Працює'],['Анна Лук’яненко','Контролер якості','Виробництво','Middle',34000,8,'Відпустка'],['Богдан Шевчук','Інженер з ОП','Виробництво','Middle',43000,20,'Працює'],['Катерина Вовк','HR Business Partner','HR та адмін','Senior',52000,15,'Працює'],['Лілія Остапчук','Рекрутер','HR та адмін','Middle',33000,1,'Випробувальний'],['Дарина Кушнір','Офіс-менеджер','HR та адмін','Junior',24000,22,'Працює'],['Євген Мельничук','CTO','IT','Head',110000,33,'Працює'],['Олександр Бондаренко','DevOps-інженер','IT','Senior',85000,3,'Випробувальний'],['Ярослав Ткаченко','Сисадмін','IT','Middle',45000,18,'Працює'],['Марина Литвиненко','1С-розробник','IT','Senior',72000,25,'Працює']].map((p,i)=>({id:i,n:p[0],r:p[1],d:p[2],g:p[3],s:p[4],t:p[5],st:p[6]}));
+let Q=[['17.12','Премія за IV квартал','Фінанси','3 працівники · CFO → CEO','w'],['18.12','Перегляд ставки бухгалтера','Фінанси','+4 000 ₴ · CFO','w'],['19.12','Нова посада: Data-аналітик','IT','штатний розпис · CEO','w'],['20.12','Доплата за суміщення','Виробництво','майстер зміни · COO','y'],['21.12','Переведення в інший відділ','Продажі','менеджер → KAM','w']].map((q,i)=>({id:i,dt:q[0],t:q[1],d:q[2],m:q[3],s:q[4]}));
+const ini=n=>n.split(' ').map(w=>w[0]).join('');
+const fmt=n=>n.toLocaleString('uk-UA');
+const yrs=m=>m<12?m+' міс.':Math.floor(m/12)+' р. '+(m%12?m%12+' міс.':'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let dir='';
+const $=id=>document.getElementById(id);
+D.forEach(d=>$('dir').insertAdjacentHTML('beforeend',`<option>${d[0]}</option>`));
+const view=()=>dir?P.filter(p=>p.d===dir):P;
+const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('on'),2200)};
+const probDays=p=>[9,23,15,29,47,38][p.id%6];
+
+function render(){
+ const V=view(),deps=dir?D.filter(d=>d[0]===dir):D,plan=deps.reduce((a,d)=>a+d[2],0),fot=V.reduce((a,p)=>a+p.s,0);
+ const pq=Q.filter(q=>q.s!=='ok'&&q.s!=='no'&&(!dir||q.d===dir));
+ const pr=V.filter(p=>p.st==='Випробувальний');
+ $('cEmp').textContent=P.length;$('cApr').textContent=Q.filter(q=>q.s==='w'||q.s==='y').length;
+ $('kpis').innerHTML=[['Штат / ШР',V.length+' / '+plan,Math.round(V.length/plan*100)+'% укомплектовано','#3a6df0','var(--green)'],['Відкриті вакансії',plan-V.length,(plan-V.length>3?'2 критичні':'під контролем'),'#e5484d','var(--red)'],['ФОП, міс',(fot/1e6).toFixed(2).replace('.',',')+' млн ₴','у межах бюджету','#14b8a6','var(--green)'],['На погодженні',pq.length,'службових записок','#7c3aed','var(--violet)'],['Плинність 12 міс','6,2%','−1,4 п.п. за рік','#f59e0b','var(--green)']].map(k=>`<div class="k" style="--c:${k[3]}"><span>${k[0]}</span><b>${k[1]}</b><em style="color:${k[4]}">${k[2]}</em></div>`).join('');
+ $('hc').innerHTML=deps.map(d=>{const f=P.filter(p=>p.d===d[0]).length;return`<div class="row"><div><span>${d[0]}</span><span>${f} / ${d[2]}</span></div><div class="bar"><i style="width:${f/d[2]*100}%;background:${d[1]}"></i></div></div>`}).join('');
+ const qrow=(q,full)=>`<div class="q"><span class="st ${q.s}">${q.dt}</span><div><b>${esc(q.t)}</b><small>${esc(q.d)} · ${esc(q.m)}</small></div>${q.s==='ok'?'<span class="st ok">Погоджено</span>':q.s==='no'?'<span class="st no">Відхилено</span>':full?`<div class="acts"><button class="ap" data-a="ok" data-i="${q.id}">Погодити</button><button class="rj" data-a="no" data-i="${q.id}">Відхилити</button></div>`:`<span class="st ${q.s}">${q.s==='y'?'Уточнення':'Очікує'}</span>`}</div>`;
+ const QQ=Q.filter(q=>!dir||q.d===dir);
+ $('qmini').innerHTML=QQ.slice(0,5).map(q=>qrow(q,0)).join('')||'<p style="color:var(--mute)">Немає записок</p>';
+ $('qfull').innerHTML=QQ.map(q=>qrow(q,1)).join('')||'<p style="color:var(--mute)">Немає записок</p>';
+ const prow=p=>{const dl=probDays(p);return`<div class="pt" data-p="${p.id}"><span class="av" style="background:${C[p.d]}">${ini(p.n)}</span><div><b>${esc(p.n)}</b><small>${esc(p.r)} · ${p.d}</small><div class="bar"><i style="width:${100-dl/90*100}%;background:${dl<15?'var(--red)':C[p.d]}"></i></div></div><span class="days" style="color:${dl<15?'var(--red)':'var(--ink)'}">${dl} дн.</span></div>`};
+ $('pmini').innerHTML=pr.map(prow).join('')||'<p style="color:var(--mute)">Немає</p>';
+ $('pfull').innerHTML=pr.map(prow).join('')||'<p style="color:var(--mute)">Немає</p>';
+ $('deps').innerHTML=deps.map(d=>{const m=P.filter(p=>p.d===d[0]);return`<div class="dep" style="--c:${d[1]}"><h4>${d[0]} · ${m.length}/${d[2]}</h4>${m.map(p=>`<div class="mem" data-p="${p.id}"><span class="av" style="background:${d[1]}">${ini(p.n)}</span><span>${esc(p.n)}<small>${esc(p.r)}</small></span></div>`).join('')}${'<div class="vac">Вакансія</div>'.repeat(Math.max(0,d[2]-m.length))}</div>`}).join('');
+ const budget={'Фінанси':360,'Продажі':370,'Виробництво':375,'HR та адмін':105,'IT':300};
+ $('fotb').innerHTML=deps.map(d=>{const f=Math.round(P.filter(p=>p.d===d[0]).reduce((a,p)=>a+p.s,0)/1000),b=budget[d[0]],mx=Math.max(f,b),over=f>b;return`<div class="rowf"><b>${d[0]}</b><div class="stack"><i style="width:${Math.min(f,b)/mx*100}%;background:${d[1]}"></i>${over?`<i style="width:${(f-b)/mx*100}%;background:var(--red)"></i>`:`<i style="width:${(b-f)/mx*100}%;background:#c9d6fb"></i>`}</div><span><b>${fmt(f)}</b> / ${fmt(b)} ${over?'<span class="st no">+'+Math.round((f/b-1)*100)+'%</span>':''}</span></div>`}).join('');
+ renderTable();
+}
+let sk='n',sd=1;
+function renderTable(){
+ const q=$('q').value.trim().toLowerCase(),sf=$('stf').value;
+ let R=view().filter(p=>(!q||(p.n+' '+p.r).toLowerCase().includes(q))&&(!sf||p.st===sf));
+ R.sort((a,b)=>(typeof a[sk]==='string'?a[sk].localeCompare(b[sk],'uk'):a[sk]-b[sk])*sd);
+ const cls={'Працює':'ok','Випробувальний':'w','Відпустка':'y'};
+ $('tb').innerHTML=R.map(p=>`<tr data-p="${p.id}"><td><div class="who"><span class="av" style="background:${C[p.d]}">${ini(p.n)}</span><span><b>${esc(p.n)}</b><small>${esc(p.r)}</small></span></div></td><td>${p.d}</td><td class="hide-m">${p.g}</td><td class="hide-m">${yrs(p.t)}</td><td>${fmt(p.s)}</td><td><span class="st ${cls[p.st]}">${p.st}</span></td></tr>`).join('')||'<tr><td colspan="6" style="color:var(--mute)">Нікого не знайдено</td></tr>';
+}
+function openP(id){const p=P[id],cost=Math.round(p.s*1.22);
+ $('dcont').innerHTML=`<div class="ph"><span class="av" style="background:${C[p.d]}">${ini(p.n)}</span><div><h2>${esc(p.n)}</h2><small>${esc(p.r)} · ${p.d}</small></div></div>
+ <dl><dt>Грейд</dt><dd>${p.g}</dd><dt>Стаж</dt><dd>${yrs(p.t)}</dd><dt>Статус</dt><dd>${p.st}</dd><dt>ЗП net</dt><dd>${fmt(p.s)} ₴</dd><dt>Вартість для компанії</dt><dd>${fmt(cost)} ₴ / міс</dd><dt>Допуск, NDA</dt><dd>✓ оформлено</dd></dl>
+ <h3 style="font-size:12px;letter-spacing:.6px;color:#3b4766">ІСТОРІЯ В КОМПАНІЇ</h3>
+ <div class="hist">${p.t>12?`<p><b>Перегляд ЗП +12%</b><small>за погодженою службовою запискою</small></p>`:''}${p.t>3?`<p><b>Випробувальний термін пройдено</b><small>оцінка «відповідає очікуванням»</small></p>`:''}<p><b>Найм</b><small>${esc(p.r)} · онбординг за чек-листом</small></p></div>`;
+ $('drw').classList.add('on');$('dx').focus()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('.tab');if(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t.dataset.v));$('ttl').textContent=t.textContent.replace(/[◧☰◫₴✎◷]|\d+/g,'').trim();if(t.dataset.v==='ov')$('ttl').textContent='Людський капітал холдингу';return}
+ const a=e.target.closest('[data-a]');if(a){const q=Q[a.dataset.i];q.s=a.dataset.a;toast(q.s==='ok'?'Погоджено: '+q.t:'Відхилено: '+q.t);render();return}
+ const p=e.target.closest('[data-p]');if(p){openP(+p.dataset.p);return}
+ const th=e.target.closest('th[data-s]');if(th){sd=sk===th.dataset.s?-sd:1;sk=th.dataset.s;renderTable();return}
+ if(e.target.id==='dx'||(!e.target.closest('.drawer')&&$('drw').classList.contains('on')))$('drw').classList.remove('on');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('drw').classList.remove('on')});
+$('dir').addEventListener('change',e=>{dir=e.target.value;$('sub').textContent=(dir||'Холдинг')+' · грудень 2026';render()});
+$('q').addEventListener('input',renderTable);$('stf').addEventListener('change',renderTable);
+render();
+}
+</script>
+</body>
+</html>
