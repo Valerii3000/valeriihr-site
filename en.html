@@ -213,6 +213,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
 .wins{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .wins span{border:1px solid #3a352b;color:var(--gold2);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 @media(max-width:767px){.job ul{columns:1}}
+.early{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:6px 0 30px}.early div{background:var(--card);border:1px solid #1f1f22;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}.early b{color:var(--gold);font-size:14px}.early span{color:#d6d1c6;font-size:14.5px}@media(max-width:900px){.early{grid-template-columns:1fr}}
+
 </style>
 <section id="exp">
   <div class="wrap">
@@ -220,6 +222,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
     <h2 class="rv">What I have delivered for business</h2>
     <p class="lead rv">Every role is about concrete changes in numbers, not a list of duties.</p>
     <div class="tl" id="tl"></div>
+    <div class="early rv"><div><b>Early career</b><span>HR Generalist, Elio Ukraine · 2014–2017</span><span>HR Officer, KLO fuel station chain · 2013–2014</span></div><div><b>Education</b><span>Master’s in Organisational Management — University of Educational Management</span><span>Specialist in Law — Interregional Institute of Management</span></div><div><b>Training</b><span>Finance for HR, Analytics for HR, Negotiation Duels (NRG), Leadership and Team Management, Excel Profi</span></div></div>
     <a class="btn cv rv" href="#" target="_blank" rel="noopener">Download the full CV</a>
   </div>
 </section>
@@ -412,7 +415,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 
 <script>
 {
-const CV='https://docs.google.com/document/d/1Medt5R4xkcEhcS4qUeNgspefU6vkkddX/export?format=pdf';
+const CV='cv/Valerii_Kuzminskyi_HR_Director_CV.pdf';
 const PJ='https://docs.google.com/presentation/d/1wiOg6CVYC6JsU-o-zmno9iOL3XCWEM-p/export/pdf';
 document.querySelectorAll('.cv').forEach(a=>a.href=CV);
 document.querySelectorAll('.pj').forEach(a=>a.href=PJ);
@@ -429,8 +432,8 @@ const cases=[
 document.getElementById('cgrid').innerHTML=cases.map(([f,t,d])=>`<div class="cs rv"><div class="shot" data-full="img/p/${f}.webp"><img src="img/p/${f}.webp" alt="${t}" loading="lazy"></div><h4>${t}</h4><p>${d}</p></div>`).join('');
 
 const jobs=[
- {t:'HR Director',co:'Industrial holding and group of companies',yr:'present',w:['HR portal for CEO/CFO','payroll portal','HR policies'],li:['Building the holding’s HR function: org structure, staffing plan, payroll and people budget by business line.','Created a single “Human Capital” HR portal: employee registry, cost map, approval queue, probation tracking.','Launched a payroll portal with automatic generation of payroll sheets and employee cards.','Developed a set of HR policies: onboarding and probation, staffing plan, payroll approval and payment.','Brought AI tools into everyday HR work.']},
- {t:'HRD',co:'«Bakery Food Investment» (Fornetti)',yr:'2023 – 2024',w:['240 → 360 employees','8,000+ days of leave resolved','critical infrastructure status'],li:['Grew the headcount from 240 to 360 employees and filled key management positions.','Obtained critical infrastructure status for the company; introduced budgeting and payroll management.','Initiated partnerships with NUFT, Oster community, MHP and Komaks to strengthen the employer brand.','Ensured on-time payroll, the move to 1C and resolution of more than 8,000 days of unused leave.','Organised key corporate events; launched a recruiting chatbot and employer brand and culture projects.']},
+ {t:'HR Director (project-based)',co:'Industrial holding and group of companies (NDA)',yr:'2024 – present',w:['HR portal for CEO/CFO','payroll portal','HR policies'],li:['Building the holding’s HR function: org structure, staffing plan, payroll and people budget by business line.','Created a single “Human Capital” HR portal: employee registry, cost map, approval queue, probation tracking.','Launched a payroll portal with automatic generation of payroll sheets and employee cards.','Developed a set of HR policies: onboarding and probation, staffing plan, payroll approval and payment.','Brought AI tools into everyday HR work.']},
+ {t:'HR Director',co:'«Bakery Food Investment» (Fornetti)',yr:'2023 – 2024',w:['240 → 360 employees','8,000+ days of leave resolved','critical infrastructure status'],li:['Grew the headcount from 240 to 360 employees and filled key management positions.','Obtained critical infrastructure status for the company; introduced budgeting and payroll management.','Initiated partnerships with NUFT, Oster community, MHP and Komaks to strengthen the employer brand.','Ensured on-time payroll, the move to 1C and resolution of more than 8,000 days of unused leave.','Organised key corporate events; launched a recruiting chatbot and employer brand and culture projects.']},
  {t:'HRBP',co:'MHP Agro',yr:'2022 – 2023',w:['Talent Council','OKRs for management','reward policy'],li:['Staffed production units with key specialists.','Introduced mentoring, a Talent Council, performance appraisal and regular feedback.','Raised employees’ professional level through training and a talent pool.','Secured workforce reservation for critical positions and described senior management job profiles.','Developed the reward policy and approved OKRs for senior and middle management.']},
  {t:'HRD / HRBP',co:'Glusco · ANP · Avias · Ucon (fuel station chains)',yr:'2020 – 2022',w:['22 heads — executive search','new nationwide org structure','HR-CRM'],li:['Designed and implemented a new fuel station org structure and a “Business Unit” system across Ukraine.','Introduced a new motivation system, talent pool, training programmes and manager appraisal.','Filled 22 business unit head positions in the Dnipropetrovsk region through executive search.','Launched the “Cold Refuelling” and night-time 24/7 “closed station” projects with enhanced security.','Built an interactive video training system and an HR CRM for recruiting; optimised headcount.']},
  {t:'Head of Recruitment and Adaptation',co:'ARGO · fashion retail',yr:'2017 – 2020',w:['vacancies: 60 → 5–10','hiring ×2','retention 90–93%'],li:['Built the recruitment department from scratch.','Doubled hiring, cut open vacancies from 60 to 5–10 and kept 90–93% of staff.','Introduced job profiles, onboarding and mentoring.','Launched rotational shift work, outsourcing and part-time hiring.','Created a crisis team, a Telegram bot and an internal communication channel.','Took part in the restructuring (70% of the department renewed); introduced weekly HR reporting and headcount forecasting.']}
