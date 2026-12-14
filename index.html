@@ -29,7 +29,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease-out,transform .7s ease-out}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
-@media(max-width:767px){.pic{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:360px}.pic img{width:100%;max-width:280px}.pic .chip{position:static;left:auto;right:auto;top:auto;width:calc(50% - 4px);min-height:104px;margin-top:-6px;font-size:12.5px}.pic .chip b{font-size:15px!important;margin-bottom:3px}}
 </style>
 </head>
 <body>
@@ -88,13 +87,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
       <p class="pitch rv">Будую HR-функцію як бізнес-функцію: оргструктура, мотивація, підбір і цифрові HR-системи, які дають вимірюваний результат.</p>
       <div class="ctas rv">
         <a class="btn" href="tel:+380985956441">📞 +38 (098) 595 64 41</a>
-        <a class="btn o" href="https://t.me/Valeriihr" target="_blank" rel="noopener">Написати в Telegram</a>
+        <a class="btn o" href="https://t.me/Valeriihr" target="_blank" rel="noopener"><span class="tg-l">Написати в </span>Telegram</a>
         <a class="btn o cv" href="#" target="_blank" rel="noopener">Резюме</a>
       </div>
       <div class="brands rv"><span>Працював з</span><span>ARGO</span><span>Glusco · ANP · Avias</span><span>МХП</span><span>Fornetti</span></div>
     </div>
     <div class="pic rv">
-      <img src="img/i0.webp" alt="Валерій Кузьмінський" width="493" height="800">
+      <picture><source media="(max-width:767px)" srcset="img/hero_m.webp"><img src="img/i0.webp" alt="Валерій Кузьмінський" width="493" height="800"></picture>
       <div class="chip c1"><b>Критична інфраструктура</b>статус отримано, ключові<br>працівники заброньовані</div>
       <div class="chip c2"><b>HR Tech</b>власні портали ЗП і персоналу<br>для CEO та CFO</div>
     </div>
@@ -408,6 +407,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:#222226;color:#fff;font-size:20px;cursor:pointer}
 #lb img{max-height:86vh;width:auto;border-radius:12px;margin:0 auto}
 #lb .dlg{padding:12px;background:#000}
+@media(max-width:767px){.hero{padding:22px 0 34px}.hgrid{display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;align-content:flex-start;gap:0}.hgrid>div:first-child,.pic,.pic picture{display:contents}.hgrid .badge{order:1;width:100%;justify-content:center;text-align:center;margin:0 0 18px}.pic img{order:2;display:block;width:min(72vw,280px);max-width:none;aspect-ratio:4/5;height:auto;object-fit:cover;margin:0 auto 20px;border-radius:24px;border:1px solid #3a3226;box-shadow:0 0 0 6px rgba(255,189,89,.06),0 30px 60px -30px rgba(255,189,89,.45);-webkit-mask-image:none;mask-image:none}.hero h1{order:3;width:100%;text-align:center;font-size:clamp(40px,12vw,54px);margin:0 0 10px}.hero .role{order:4;width:100%;text-align:center;margin:0 0 12px}.hero .pitch{order:5;width:100%;text-align:center;font-size:16px;margin:0 0 22px}.hero .ctas{order:6;width:100%;display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}.hero .ctas .btn{justify-content:center;text-align:center;padding:13px 10px;font-size:14.5px}.hero .ctas .btn:first-child{grid-column:1/-1}.pic .chip{order:7;position:static;width:calc(50% - 5px);min-height:112px;margin:0 0 6px}.tg-l{display:none}.hero .brands{order:8;width:100%;justify-content:center;text-align:center;margin-top:18px;gap:8px 18px}}
 </style>
 <footer><div class="wrap"><span>© 2026 Валерій Кузьмінський · HR Director</span><a href="#top">Нагору ↑</a></div></footer>
 <div class="mbar"><a class="btn" href="tel:+380985956441">Зателефонувати</a><a class="btn o" href="https://t.me/Valeriihr" target="_blank" rel="noopener">Telegram</a></div>
