@@ -485,8 +485,9 @@ const calc=()=>{const g=k=>+document.getElementById('c_'+k).value;ids.forEach(k=
 ids.forEach(k=>document.getElementById('c_'+k).addEventListener('input',calc));calc();
 const CH=[[['Critical infrastructure','status obtained, key staff<br>reserved from mobilisation'],['Business mindset','payroll, budget and staff costs<br>to revenue under control'],['HR from scratch','I build the HR function<br>and team from a blank page']],[['HR Tech','custom payroll and people<br>portals for CEO and CFO'],['Digital HR','dashboards, portals<br>and AI automation'],['5 industries','retail, fuel stations, agri,<br>manufacturing, defence tech']]];
 const chipEls=[document.querySelector('.c1'),document.querySelector('.c2')];let ci=[0,0];
-const setChip=(k)=>{const el=chipEls[k];el.classList.add('f');setTimeout(()=>{ci[k]=(ci[k]+1)%CH[k].length;const[t,d]=CH[k][ci[k]];el.innerHTML='<b>'+t+'</b>'+d;el.classList.remove('f')},800)};
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>setChip(0),9000);setTimeout(()=>setInterval(()=>setChip(1),9000),4500)}
+const chipRM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const setChip=(k)=>{const el=chipEls[k];if(!el)return;const swap=()=>{ci[k]=(ci[k]+1)%CH[k].length;const[t,d]=CH[k][ci[k]];el.innerHTML='<b>'+t+'</b>'+d;el.classList.remove('f')};if(chipRM){swap();return}el.classList.add('f');setTimeout(swap,800)};
+setInterval(()=>setChip(0),6000);setTimeout(()=>setInterval(()=>setChip(1),6000),3000);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const count=el=>{const N=+el.dataset.n,s=el.dataset.s||'',p=el.dataset.p||'',t0=performance.now();if(RM){el.textContent=p+N.toLocaleString('en-US')+s;return}const f=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=p+v.toLocaleString('en-US')+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}),{threshold:.12});
