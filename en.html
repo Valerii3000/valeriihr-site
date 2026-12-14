@@ -73,7 +73,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
 .pic img{width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .chip{position:absolute;background:rgba(20,20,22,.92);border:1px solid #2c2a26;border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.3;box-shadow:0 20px 40px -20px #000}
 .chip b{display:block;color:var(--gold);font:700 22px var(--sans)}
-.c1{left:-6%;top:22%}.c2{right:-4%;top:52%}
+.c1{left:-18%;top:16%}.c2{right:-6%;top:56%}
 .brands{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:40px;color:#8b867c;font:600 14px var(--sans)}
 .brands span:first-child{color:#5f5b53;font-weight:500}
 @media(max-width:900px){.hgrid{grid-template-columns:1fr}.pic{order:-1;max-width:280px}.c1{left:-12%}.c2{right:-12%}}
@@ -94,8 +94,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
     </div>
     <div class="pic rv">
       <img src="img/i0.webp" alt="Valerii Kuzminskyi" width="493" height="800">
-      <div class="chip c1"><b>4 industries</b>retail, fuel stations,<br>agri, manufacturing</div>
-      <div class="chip c2"><b>AI + HR</b>custom HR portals<br>for CEO and CFO</div>
+      <div class="chip c1"><b>Critical infrastructure</b>status obtained, key staff<br>reserved from mobilisation</div>
+      <div class="chip c2"><b>HR Tech</b>custom payroll and people<br>portals for CEO and CFO</div>
     </div>
   </div>
 </section>
@@ -176,18 +176,27 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff8a3d);transition:width 1.6s ease-out}
 .rv.in .prog i,.prog.in i{width:100%}
 @media(max-width:900px){.steps{grid-template-columns:1fr}}
+.step .ph{display:inline-block;color:var(--gold);border:1px solid #4a3f2a;border-radius:999px;padding:4px 12px;font:700 13px var(--sans)}
+.goal{color:#e8e2d6;margin:0 0 12px;font-size:15px}.goal b{color:var(--gold2)}
+.kpi{margin-top:8px;color:var(--mute);font-size:13px}
+.gets{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px;padding:18px 22px;border:1px solid #3a3020;border-radius:16px;background:linear-gradient(90deg,#1d1810,#0f0f11)}
+.gets span{color:var(--mute);font-weight:600;font-size:14px;margin-right:6px}
+.gets b{background:#17171a;border:1px solid #2c2a26;border-radius:999px;padding:7px 14px;font-size:14px}
+.chip{width:230px;transition:opacity .45s}@media(max-width:900px){.chip{width:180px;font-size:12px}.chip b{font-size:18px!important}}.chip.f{opacity:0}
+
 </style>
 <section id="how">
   <div class="wrap">
     <p class="kick rv">How I work</p>
-    <h2 class="rv">Your first 90 days with me</h2>
-    <p class="lead rv">A transparent plan: you know what you get and when. No “I’ll spend six months studying processes”.</p>
+    <h2 class="rv">The first 90 days: from diagnostics to strategy execution</h2>
+    <p class="lead rv">An HR strategy tied to business goals, with checkpoints and metrics the owner sees every month.</p>
     <div class="prog rv"><i></i></div>
     <div class="steps">
-      <div class="step rv"><div class="d">30<small>days</small></div><h3>Audit and diagnostics</h3><ul><li>Interviews with the owner and managers</li><li>HR metrics: turnover, cost per hire, staff costs to revenue</li></ul><div class="out">Result: HR audit and change plan agreed with the CEO</div></div>
-      <div class="step rv"><div class="d">60<small>days</small></div><h3>System</h3><ul><li>Optimised structure and clear accountability</li><li>Motivation and KPIs for key roles</li></ul><div class="out">Result: HR processes run without manual chasing</div></div>
-      <div class="step rv"><div class="d">90<small>days</small></div><h3>Measurable results</h3><ul><li>Critical vacancies filled</li><li>Lower turnover in problem departments</li></ul><div class="out">Result: numbers you can see in the P&amp;L</div></div>
+      <div class="step rv"><div class="ph">Days 1–30</div><h3>Diagnostics and priorities</h3><p class="goal"><b>Goal:</b> find where HR is holding back the business strategy.</p><ul><li>Strategy session with the owner and top management</li><li>Audit of org structure, staffing plan, payroll and HR processes</li><li>Baseline HR metrics and a people-risk map</li></ul><div class="out">Result: HR audit and a one-year HR strategy approved by the CEO</div><div class="kpi">KPI: baseline turnover, cost per hire, staff costs to revenue</div></div>
+      <div class="step rv"><div class="ph">Days 31–60</div><h3>System architecture</h3><p class="goal"><b>Goal:</b> turn the strategy into processes and accountability.</p><ul><li>Org structure, roles and a RACI matrix</li><li>Motivation, KPIs and OKRs for key roles</li><li>Policies and an HR dashboard for leadership</li></ul><div class="out">Result: an approved people-management model and rollout plan</div><div class="kpi">KPI: 100% of key roles have a profile and KPIs</div></div>
+      <div class="step rv"><div class="ph">Days 61–90</div><h3>Implementation and results</h3><p class="goal"><b>Goal:</b> deliver the first measurable business effects.</p><ul><li>Critical vacancies filled and a talent pool in place</li><li>Monthly HR reporting for the owner</li><li>Adjustments based on facts and a 12-month roadmap</li></ul><div class="out">Result: first results in numbers and a one-year HR plan</div><div class="kpi">KPI: trends in turnover, time to hire and payroll vs budget</div></div>
     </div>
+    <div class="gets rv"><span>What you get</span><b>An HR strategy built around business goals</b><b>A monthly KPI report</b><b>A transparent people budget</b></div>
   </div>
 </section>
 
@@ -228,14 +237,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
 .big{font:600 clamp(46px,6vw,76px)/1 var(--serif);color:var(--gold);margin:6px 0 4px}
 .res p{margin:0;color:#d6d1c6}
 .split{display:grid;gap:10px;margin:24px 0}
-.sp{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center;font-size:14px}
+.sp{display:grid;grid-template-columns:250px 1fr 110px;gap:12px;align-items:center;font-size:14px}
 .sp .b{height:10px;background:#26262a;border-radius:6px;overflow:hidden}
 .sp .b i{display:block;height:100%;background:var(--gold);border-radius:6px;transition:width .4s}
 .sp b{text-align:right}
 .save{border-top:1px solid #3a3020;padding-top:18px;font-size:17px}
 .save b{color:#3ddc84}
 .asm{font-size:12.5px;color:#7d786e;margin-top:14px}
-@media(max-width:900px){.cal{grid-template-columns:1fr}.sp{grid-template-columns:110px 1fr 90px}}
+@media(max-width:900px){.cal{grid-template-columns:1fr}.sp{grid-template-columns:1fr 96px}.sp .b{grid-column:1/-1;grid-row:2}}
 </style>
 <section id="calc">
   <div class="wrap">
@@ -266,7 +275,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
         <div class="split" id="r_sp"></div>
         <div class="save">Cutting turnover by a third would save you <b id="r_sv"></b> a month, or <b id="r_sy"></b> a year.</div>
         <a class="btn" href="#contact" style="margin-top:20px">Discuss how to reduce turnover</a>
-        <p class="asm">How the cost of one leaver is calculated: hiring and recruitment (1 monthly salary) + losses while the role is vacant (50% of salary for the vacant days) + ramp-up period (50% of salary for the months to full productivity) + paperwork, training and handover (25% of salary). Assumed: the vacancy stays open for 30 days and ramp-up takes 3 months. This is an estimate; I will calculate it precisely for your company.</p>
+        <p class="asm">Cost of one leaver = hiring (1 salary) + vacancy downtime (50% of salary for the vacant days) + colleague overtime (25% of salary for the vacant days) + ramp-up (50% of salary per month) + manager and mentor time (15% of salary per month) + training (30% of salary) + early mistakes (10% of salary per month) + exit paperwork and leave payout (30% of salary) + lost knowledge and relationships (25% of salary). Assumed: the vacancy stays open for 30 days and ramp-up takes 3 months. Coefficients are estimates; I will calculate them precisely for your company.</p>
       </div>
     </div>
   </div>
@@ -468,12 +477,16 @@ const fmtU=v=>Math.round(v).toLocaleString('en-US')+' ₴';
 const ids=['n','t','s'],out={n:v=>v+' people',t:v=>v+'%',s:v=>fmtU(v),v:v=>v+' days',r:v=>v+' mo.'};
 const calc=()=>{const g=k=>+document.getElementById('c_'+k).value;ids.forEach(k=>document.getElementById('o_'+k).textContent=out[k](g(k)));
  const n=g('n'),t=g('t')/100,s=g('s'),v=g('v'),r=g('r'),L=Math.round(n*t);
- const parts=[['Hiring and recruitment',s],['Vacant role',v/21*s*.5],['Ramp-up',r*s*.5],['Paperwork and training',s*.25]];
+ const parts=[['Hiring and recruitment',s],['Vacancy downtime (lost output)',v/21*s*.5],['Overtime and colleague overload',v/21*s*.25],['Ramp-up to full productivity',r*s*.5],['Manager and mentor time',r*s*.15],['Training the newcomer',s*.3],['Mistakes and rework in the first months',r*s*.1],['Exit: unused leave payout and paperwork',s*.3],['Lost knowledge and client relationships',s*.25]];
  const one=parts.reduce((a,p)=>a+p[1],0),tot=one*L,mx=Math.max(...parts.map(p=>p[1]));
  const M=tot/12;document.getElementById('r_tot').textContent=fmtU(M);document.getElementById('r_l').textContent=(L/12).toLocaleString('en-US',{maximumFractionDigits:1});document.getElementById('r_one').textContent=fmtU(one);document.getElementById('r_pc').textContent=(M/(n*s)*100).toLocaleString('en-US',{maximumFractionDigits:1})+'%';
  document.getElementById('r_sp').innerHTML=parts.map(p=>`<div class="sp"><span>${p[0]}</span><div class="b"><i style="width:${p[1]/mx*100}%"></i></div><b>${fmtU(p[1]*L/12)}</b></div>`).join('');
  document.getElementById('r_sv').textContent=fmtU(M/3);document.getElementById('r_sy').textContent=fmtU(tot/3)};
 ids.forEach(k=>document.getElementById('c_'+k).addEventListener('input',calc));calc();
+const CH=[[['Critical infrastructure','status obtained, key staff<br>reserved from mobilisation'],['Business mindset','payroll, budget and staff costs<br>to revenue under control'],['HR from scratch','I build the HR function<br>and team from a blank page']],[['HR Tech','custom payroll and people<br>portals for CEO and CFO'],['Digital HR','dashboards, portals<br>and AI automation'],['5 industries','retail, fuel stations, agri,<br>manufacturing, defence tech']]];
+const chipEls=[document.querySelector('.c1'),document.querySelector('.c2')];let ci=[0,0];
+const setChip=(k)=>{const el=chipEls[k];el.classList.add('f');setTimeout(()=>{ci[k]=(ci[k]+1)%CH[k].length;const[t,d]=CH[k][ci[k]];el.innerHTML='<b>'+t+'</b>'+d;el.classList.remove('f')},450)};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>setChip(0),4500);setTimeout(()=>setInterval(()=>setChip(1),4500),2250)}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const count=el=>{const N=+el.dataset.n,s=el.dataset.s||'',p=el.dataset.p||'',t0=performance.now();if(RM){el.textContent=p+N.toLocaleString('en-US')+s;return}const f=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=p+v.toLocaleString('en-US')+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}),{threshold:.12});

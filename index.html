@@ -73,7 +73,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
 .pic img{width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .chip{position:absolute;background:rgba(20,20,22,.92);border:1px solid #2c2a26;border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.3;box-shadow:0 20px 40px -20px #000}
 .chip b{display:block;color:var(--gold);font:700 22px var(--sans)}
-.c1{left:-6%;top:22%}.c2{right:-4%;top:52%}
+.c1{left:-18%;top:16%}.c2{right:-6%;top:56%}
 .brands{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:40px;color:#8b867c;font:600 14px var(--sans)}
 .brands span:first-child{color:#5f5b53;font-weight:500}
 @media(max-width:900px){.hgrid{grid-template-columns:1fr}.pic{order:-1;max-width:280px}.c1{left:-12%}.c2{right:-12%}}
@@ -94,8 +94,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
     </div>
     <div class="pic rv">
       <img src="img/i0.webp" alt="Валерій Кузьмінський" width="493" height="800">
-      <div class="chip c1"><b>4 галузі</b>рітейл, АЗС,<br>агро, виробництво</div>
-      <div class="chip c2"><b>AI + HR</b>власні HR-портали<br>для CEO і CFO</div>
+      <div class="chip c1"><b>Критична інфраструктура</b>статус отримано, ключові<br>працівники заброньовані</div>
+      <div class="chip c2"><b>HR Tech</b>власні портали ЗП і персоналу<br>для CEO та CFO</div>
     </div>
   </div>
 </section>
@@ -176,18 +176,27 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff8a3d);transition:width 1.6s ease-out}
 .rv.in .prog i,.prog.in i{width:100%}
 @media(max-width:900px){.steps{grid-template-columns:1fr}}
+.step .ph{display:inline-block;color:var(--gold);border:1px solid #4a3f2a;border-radius:999px;padding:4px 12px;font:700 13px var(--sans)}
+.goal{color:#e8e2d6;margin:0 0 12px;font-size:15px}.goal b{color:var(--gold2)}
+.kpi{margin-top:8px;color:var(--mute);font-size:13px}
+.gets{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px;padding:18px 22px;border:1px solid #3a3020;border-radius:16px;background:linear-gradient(90deg,#1d1810,#0f0f11)}
+.gets span{color:var(--mute);font-weight:600;font-size:14px;margin-right:6px}
+.gets b{background:#17171a;border:1px solid #2c2a26;border-radius:999px;padding:7px 14px;font-size:14px}
+.chip{width:230px;transition:opacity .45s}@media(max-width:900px){.chip{width:180px;font-size:12px}.chip b{font-size:18px!important}}.chip.f{opacity:0}
+
 </style>
 <section id="how">
   <div class="wrap">
     <p class="kick rv">Як я працюю</p>
-    <h2 class="rv">Перші 90 днів у вашій компанії</h2>
-    <p class="lead rv">Прозорий план: ви знаєте, що отримаєте і коли. Без «вивчатиму процеси пів року».</p>
+    <h2 class="rv">Перші 90 днів: від діагностики до виконання стратегії</h2>
+    <p class="lead rv">HR-стратегія, прив’язана до цілей бізнесу, з контрольними точками й показниками, які власник бачить щомісяця.</p>
     <div class="prog rv"><i></i></div>
     <div class="steps">
-      <div class="step rv"><div class="d">30<small>днів</small></div><h3>Аудит і діагностика</h3><ul><li>Інтерв’ю з власником і керівниками</li><li>HR-метрики: плинність, вартість найму, Staff costs to Revenue</li></ul><div class="out">Результат: HR-аудит і план змін, погоджений з CEO</div></div>
-      <div class="step rv"><div class="d">60<small>днів</small></div><h3>Система</h3><ul><li>Оптимізована структура й зони відповідальності</li><li>Мотивація та KPI для ключових посад</li></ul><div class="out">Результат: HR-процеси працюють без ручного контролю</div></div>
-      <div class="step rv"><div class="d">90<small>днів</small></div><h3>Вимірюваний результат</h3><ul><li>Закриті критичні вакансії</li><li>Знижена плинність у проблемних підрозділах</li></ul><div class="out">Результат: цифри, які видно у P&amp;L</div></div>
+      <div class="step rv"><div class="ph">Дні 1–30</div><h3>Діагностика та пріоритети</h3><p class="goal"><b>Ціль:</b> зрозуміти, де HR гальмує бізнес-стратегію.</p><ul><li>Стратегічна сесія з власником і топ-менеджментом</li><li>Аудит оргструктури, штатного розпису, ФОП і HR-процесів</li><li>Базові HR-метрики та карта кадрових ризиків</li></ul><div class="out">Результат: HR-аудит і HR-стратегія на рік, затверджені CEO</div><div class="kpi">KPI: базова лінія плинності, вартості найму, Staff costs to Revenue</div></div>
+      <div class="step rv"><div class="ph">Дні 31–60</div><h3>Архітектура системи</h3><p class="goal"><b>Ціль:</b> перевести стратегію в процеси й відповідальність.</p><ul><li>Оргструктура, ролі та матриця відповідальності (RACI)</li><li>Мотивація, KPI та OKR для ключових посад</li><li>Регламенти й HR-дашборд для керівництва</li></ul><div class="out">Результат: затверджена модель управління персоналом і план впровадження</div><div class="kpi">KPI: 100% ключових посад мають профіль і KPI</div></div>
+      <div class="step rv"><div class="ph">Дні 61–90</div><h3>Впровадження та результат</h3><p class="goal"><b>Ціль:</b> отримати перші вимірювані ефекти для бізнесу.</p><ul><li>Закриття критичних вакансій і кадровий резерв</li><li>Щомісячна HR-звітність для власника</li><li>Коригування за фактом і дорожня карта на 12 місяців</li></ul><div class="out">Результат: перші результати в цифрах і HR-план на рік</div><div class="kpi">KPI: динаміка плинності, термінів найму й ФОП відносно бюджету</div></div>
     </div>
+    <div class="gets rv"><span>Що ви отримуєте</span><b>HR-стратегію під цілі бізнесу</b><b>Щомісячний звіт по KPI</b><b>Прозорий бюджет персоналу</b></div>
   </div>
 </section>
 
@@ -228,14 +237,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
 .big{font:600 clamp(46px,6vw,76px)/1 var(--serif);color:var(--gold);margin:6px 0 4px}
 .res p{margin:0;color:#d6d1c6}
 .split{display:grid;gap:10px;margin:24px 0}
-.sp{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center;font-size:14px}
+.sp{display:grid;grid-template-columns:250px 1fr 110px;gap:12px;align-items:center;font-size:14px}
 .sp .b{height:10px;background:#26262a;border-radius:6px;overflow:hidden}
 .sp .b i{display:block;height:100%;background:var(--gold);border-radius:6px;transition:width .4s}
 .sp b{text-align:right}
 .save{border-top:1px solid #3a3020;padding-top:18px;font-size:17px}
 .save b{color:#3ddc84}
 .asm{font-size:12.5px;color:#7d786e;margin-top:14px}
-@media(max-width:900px){.cal{grid-template-columns:1fr}.sp{grid-template-columns:110px 1fr 90px}}
+@media(max-width:900px){.cal{grid-template-columns:1fr}.sp{grid-template-columns:1fr 96px}.sp .b{grid-column:1/-1;grid-row:2}}
 </style>
 <section id="calc">
   <div class="wrap">
@@ -266,7 +275,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
         <div class="split" id="r_sp"></div>
         <div class="save">Якщо знизити плинність на третину, економія становитиме <b id="r_sv"></b> щомісяця, або <b id="r_sy"></b> на рік.</div>
         <a class="btn" href="#contact" style="margin-top:20px">Обговорити, як знизити плинність</a>
-        <p class="asm">Як рахується вартість одного звільнення: найм і підбір (1 місячна ЗП) + втрати під час відкритої вакансії (50% ЗП за дні простою) + період адаптації (50% ЗП за місяці до повної продуктивності) + оформлення, навчання й передача справ (25% ЗП). Прийнято: вакансія відкрита 30 днів, адаптація триває 3 місяці. Оцінка орієнтовна, для вашої компанії розрахую точно.</p>
+        <p class="asm">Вартість одного звільнення = найм (1 ЗП) + простій вакансії (50% ЗП за дні простою) + понаднормові колег (25% ЗП за дні простою) + адаптація (50% ЗП за кожен місяць) + час керівника й наставника (15% ЗП за місяць) + навчання (30% ЗП) + помилки в перші місяці (10% ЗП за місяць) + оформлення звільнення й компенсація відпустки (30% ЗП) + втрата знань і зв’язків (25% ЗП). Прийнято: вакансія відкрита 30 днів, адаптація триває 3 місяці. Коефіцієнти орієнтовні, для вашої компанії розрахую точно.</p>
       </div>
     </div>
   </div>
@@ -468,12 +477,16 @@ const fmtU=v=>Math.round(v).toLocaleString('uk-UA')+' ₴';
 const ids=['n','t','s'],out={n:v=>v+' осіб',t:v=>v+'%',s:v=>fmtU(v),v:v=>v+' дн.',r:v=>v+' міс.'};
 const calc=()=>{const g=k=>+document.getElementById('c_'+k).value;ids.forEach(k=>document.getElementById('o_'+k).textContent=out[k](g(k)));
  const n=g('n'),t=g('t')/100,s=g('s'),v=g('v'),r=g('r'),L=Math.round(n*t);
- const parts=[['Найм і підбір',s],['Відкрита вакансія',v/21*s*.5],['Адаптація',r*s*.5],['Оформлення й навчання',s*.25]];
+ const parts=[['Найм і підбір',s],['Простій вакансії (втрачений результат)',v/21*s*.5],['Понаднормові та перевантаження колег',v/21*s*.25],['Адаптація до повної продуктивності',r*s*.5],['Час керівника й наставника',r*s*.15],['Навчання новачка',s*.3],['Помилки та брак у перші місяці',r*s*.1],['Звільнення: компенсація відпустки й оформлення',s*.3],['Втрата знань і клієнтських зв’язків',s*.25]];
  const one=parts.reduce((a,p)=>a+p[1],0),tot=one*L,mx=Math.max(...parts.map(p=>p[1]));
  const M=tot/12;document.getElementById('r_tot').textContent=fmtU(M);document.getElementById('r_l').textContent=(L/12).toLocaleString('uk-UA',{maximumFractionDigits:1});document.getElementById('r_one').textContent=fmtU(one);document.getElementById('r_pc').textContent=(M/(n*s)*100).toLocaleString('uk-UA',{maximumFractionDigits:1})+'%';
  document.getElementById('r_sp').innerHTML=parts.map(p=>`<div class="sp"><span>${p[0]}</span><div class="b"><i style="width:${p[1]/mx*100}%"></i></div><b>${fmtU(p[1]*L/12)}</b></div>`).join('');
  document.getElementById('r_sv').textContent=fmtU(M/3);document.getElementById('r_sy').textContent=fmtU(tot/3)};
 ids.forEach(k=>document.getElementById('c_'+k).addEventListener('input',calc));calc();
+const CH=[[['Критична інфраструктура','статус отримано, ключові<br>працівники заброньовані'],['Бізнес-підхід','ФОП, бюджет і Staff costs<br>to Revenue під контролем'],['HR з нуля','будую HR-функцію і команду<br>з чистого аркуша']],[['HR Tech','власні портали ЗП і персоналу<br>для CEO та CFO'],['Цифровий HR','дашборди, портали<br>та AI-автоматизація'],['5 галузей','рітейл, АЗС, агро,<br>виробництво, мілтех']]];
+const chipEls=[document.querySelector('.c1'),document.querySelector('.c2')];let ci=[0,0];
+const setChip=(k)=>{const el=chipEls[k];el.classList.add('f');setTimeout(()=>{ci[k]=(ci[k]+1)%CH[k].length;const[t,d]=CH[k][ci[k]];el.innerHTML='<b>'+t+'</b>'+d;el.classList.remove('f')},450)};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>setChip(0),4500);setTimeout(()=>setInterval(()=>setChip(1),4500),2250)}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const count=el=>{const N=+el.dataset.n,s=el.dataset.s||'',p=el.dataset.p||'',t0=performance.now();if(RM){el.textContent=p+N.toLocaleString('uk-UA')+s;return}const f=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=p+v.toLocaleString('uk-UA')+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}),{threshold:.12});
