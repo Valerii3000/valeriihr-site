@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Демо: Шлях працівника в компанії — Валерій Кузьмінський</title>
+<style>
+:root{--navy:#1F3864;--ink:#1d2433;--mut:#6b7689;--line:#dfe5ef;--bg:#f4f6fa;--c:#2E5597}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Liberation Sans",sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 40px}
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:26px 28px 22px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero h1{font-size:30px;letter-spacing:.2px}
+.hero p{color:#c9d6ee;margin-top:6px;font-size:15px}
+.ctl{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;align-items:center;position:relative;z-index:1}
+.seg{display:flex;background:rgba(255,255,255,.1);border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;color:#dfe7f5;font:inherit;font-size:14px;padding:9px 16px;border-radius:9px;cursor:pointer;transition:.25s}
+.seg button.on{background:#fff;color:var(--navy);font-weight:bold}
+.srch{flex:1;min-width:220px;position:relative}
+.srch input{width:100%;border:0;border-radius:12px;padding:12px 14px 12px 40px;font:inherit;font-size:14px;outline:none;background:#fff;color:var(--ink)}
+.srch svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.5}
+.track{position:relative;margin:30px 6px 8px;display:grid;grid-template-columns:repeat(6,1fr)}
+.rail{position:absolute;left:8.33%;right:8.33%;top:31px;height:6px;background:var(--line);border-radius:3px}
+.fill{position:absolute;left:0;top:0;height:100%;border-radius:3px;background:var(--c);width:0;transition:width .6s cubic-bezier(.6,.1,.2,1),background .4s}
+.st{position:relative;text-align:center;cursor:pointer;padding:0 4px;outline:none}
+.dot{width:68px;height:68px;border-radius:50%;margin:0 auto;background:#fff;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:28px;transition:transform .35s,border-color .35s,background .35s,box-shadow .35s;position:relative;z-index:1}
+.st:hover .dot{transform:translateY(-3px)}
+.st.done .dot{border-color:var(--sc)}
+.st.on .dot{background:var(--sc);border-color:var(--sc);transform:scale(1.12);box-shadow:0 0 0 8px color-mix(in srgb,var(--sc) 18%,transparent)}
+.st .num{position:absolute;top:-6px;left:calc(50% + 18px);background:var(--sc);color:#fff;font-size:11px;font-weight:bold;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2}
+.st .nm{margin-top:12px;font-weight:bold;font-size:15px;transition:color .3s}
+.st.on .nm{color:var(--sc)}
+.st .sb{font-size:12px;color:var(--mut);margin-top:3px}
+.st .cnt{display:inline-block;margin-top:6px;font-size:11px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:10px;padding:2px 8px;transition:.3s}
+.st.hit .cnt{background:#FFF4D6;border-color:#E0A400;color:#7a5600}
+.panel{margin-top:22px;background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.ph{display:flex;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line);position:relative}
+.ph:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--pc);transition:background .4s}
+.ph .ic{font-size:34px}
+.ph h2{font-size:22px}
+.ph p{color:var(--mut);font-size:14px;margin-top:3px}
+.nav{margin-left:auto;display:flex;gap:8px}
+.nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;color:var(--ink);transition:.2s}
+.nav button:hover{background:var(--bg);border-color:var(--pc)}
+.nav button:disabled{opacity:.35;cursor:default}
+.body{padding:20px 24px 24px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.body.one{grid-template-columns:1fr}
+.lane h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.lane h3 i{font-style:normal;font-size:16px}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start;background:#fff;opacity:0;transform:translateY(14px);animation:in .45s forwards;transition:border-color .25s,box-shadow .25s,transform .25s}
+.card:hover{border-color:var(--pc);box-shadow:0 6px 18px rgba(31,56,100,.08);transform:translateY(-2px)}
+@keyframes in{to{opacity:1;transform:none}}
+.card .ci{width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:color-mix(in srgb,var(--pc) 12%,#fff)}
+.card h4{font-size:15px}
+.card .ds{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.45}
+.card .mt{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.code{font-size:11px;font-weight:bold;color:var(--c);background:#EEF3FC;border-radius:6px;padding:3px 8px}
+.bdg{font-size:11px;border-radius:6px;padding:3px 8px}
+.ap{background:#FFF4D6;color:#7a5600}
+.dv{background:#EEF0F4;color:#6b7689}
+.go{margin-left:auto;text-decoration:none;font-size:13px;font-weight:bold;color:#fff;background:var(--pc);border-radius:9px;padding:7px 12px;white-space:nowrap;transition:filter .2s}
+.go:hover{filter:brightness(1.12)}
+.card.dash{border-style:dashed;background:#fafbfd}
+.card.dash .ci{filter:grayscale(1);opacity:.6}
+.empty{color:var(--mut);font-size:14px;padding:10px 2px}
+mark{background:#FFE58A;border-radius:3px;padding:0 1px}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.fb{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;text-decoration:none;transition:.25s}
+a.fb:hover{border-color:var(--c);transform:translateY(-2px)}
+.fb .ic{font-size:24px}
+.fb b{display:block;font-size:14px;color:var(--navy)}
+.fb span{font-size:12px;color:var(--mut)}
+.lg{display:flex;gap:16px;justify-content:space-between;margin-top:14px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+@media(max-width:820px){.body{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.dot{width:48px;height:48px;font-size:20px}.rail{top:21px}.st .nm{font-size:10.5px}.st .sb,.st .cnt{display:none}.st .num{left:calc(50% + 10px)}.hero h1{font-size:23px}.ph .nav{display:none}}
+.code.dn{font-weight:bold}
+.reg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);background:#fafbfd}
+.reg .lb{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-right:4px}
+.reg a.code{text-decoration:none}
+.reg a.code:hover{text-decoration:underline}
+.ibtn{margin-left:auto;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:bold;color:#fff;background:var(--pc);border-radius:9px;padding:8px 14px;white-space:nowrap}
+.ibtn:hover{filter:brightness(1.12)}
+button.fb{cursor:pointer;font:inherit;text-align:left;width:100%;transition:.25s}
+button.fb:hover{border-color:var(--c);transform:translateY(-2px)}
+.lg a{color:var(--c);font-weight:bold;text-decoration:none}
+.mod{position:fixed;inset:0;background:rgba(15,25,45,.55);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:20px}
+.mod.on{display:flex}
+.mb{background:#fff;border-radius:18px;max-width:1100px;width:100%;max-height:94vh;overflow:auto;padding:20px 22px;position:relative}
+.mb h3{color:var(--navy);font-size:18px;margin-bottom:12px;padding-right:40px}
+.mb .x{position:absolute;right:14px;top:12px;border:0;background:var(--bg);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px}
+.mb img{width:100%;border:1px solid var(--line);border-radius:12px;display:block;margin-bottom:8px}
+.mb .il{display:inline-block;margin:0 0 18px;font-size:13px;color:var(--c);font-weight:bold}
+.call{text-align:center;padding:10px 6px 6px}
+.call .big{font-size:30px;font-weight:bold;color:var(--navy);margin:10px 0;text-decoration:none;display:inline-block}
+.call p{color:var(--mut);font-size:14px}
+.mb.sm{max-width:480px;margin-top:12vh}
+.demo{background:#111;color:#e9e4d8;font-size:13px;padding:9px 16px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.demo b{color:#FFBD59}.demo a{color:#FFBD59;font-weight:bold;text-decoration:none;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1d2433;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:99;max-width:90vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="demo"><span><b>Демо-версія</b> · HR-портал «Шлях працівника», створений Валерієм Кузьмінським. Назви компанії, документи й посилання приховано.</span><a href="./#cases">← На сайт</a></div>
+<div class="wrap">
+  <div class="hero">
+    <h1>Шлях працівника в компанії</h1>
+    <p>Оберіть етап і роль — побачите, що робити і який документ відкрити</p>
+    <div class="ctl">
+      <div class="seg" id="role">
+        <button data-r="all" class="on">Усі процеси</button>
+        <button data-r="emp">👤 Я працівник</button>
+        <button data-r="mgr">👥 Я керівник</button>
+      </div>
+      <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d2433" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" placeholder="Пошук: відпустка, оффер, ШР, премія…" autocomplete="off"></label>
+    </div>
+  </div>
+
+  <div class="track" id="track"><div class="rail"><div class="fill" id="fill"></div></div></div>
+
+  <div class="panel" id="panel">
+    <div class="ph"><div class="ic" id="pIc"></div><div><h2 id="pT"></h2><p id="pS"></p></div>
+      <div class="nav"><button id="prev" aria-label="Попередній етап">←</button><button id="next" aria-label="Наступний етап">→</button></div></div>
+    <div class="reg" id="pR"></div>
+    <div class="body" id="pB"></div>
+  </div>
+
+  <div class="foot">
+    <div class="fb"><span class="ic">🤝</span><div><b>Кодекс корпоративної етики</b><span>Як ми спілкуємось і працюємо · <span class="bdg ap">на погодженні</span></span></div></div>
+    <a class="fb" id="alarm"><span class="ic">🚨</span><div><b>План дій при повітряній тривозі</b><span>Що робити в офісі під час тривоги</span></div></a>
+    <button class="fb" id="help" type="button"><span class="ic">💬</span><div><b>Не знайшли відповідь?</b><span>Натисніть — підкажемо, кому зателефонувати</span></div></button>
+  </div>
+  <div class="lg"><span>Документи зі статусом «на погодженні» чи «в розробці» стануть доступні після затвердження</span><span>Розроблено: HR Director Валерій Кузьмінський · т. <a href="tel:+380985956441">098 595 64 41</a></span></div>
+</div>
+
+<div class="mod" id="mod"><div class="mb"><button class="x" id="mx" aria-label="Закрити">✕</button><div id="mc"></div></div></div>
+
+<script>
+const DEMO=()=>"#";
+/* Документи: n — назва, f — файл; ap — на погодженні; dev — в розробці */
+const D={
+ Р003:{n:"Регламент пошуку та виведення працівника на роботу"},
+ П001:{n:"Процедура оформлення працівників"},
+ І001:{n:"Інструкція: обліковий запис і робоче місце нового працівника"},
+ Р004:{n:"Регламент адаптації та випробувального терміну"},
+ Р002:{n:"Регламент щорічних відпусток"},
+ ПОЛ001:{n:"Положення про службові відрядження",ap:1},
+ Р001:{n:"Регламент: штатний розпис та організаційна структура"},
+ І002:{n:"Інструкція щодо оформлення змін до штатного розпису"},
+ Ш001:{n:"Стандарт СЗ про зміну штатного розпису"},
+ Р005:{n:"Регламент затвердження та виплати ЗП операційних компаній"},
+ СПИС:{n:"Список документів для оформлення працівника"},
+ JO:{n:"Шаблон Job Offer"},
+ ПЛАН:{n:"Шаблон плану адаптації"},
+ ЦІЛІ:{n:"Цілі нових працівників на випробувальний термін"},
+ ПРЕМ:{n:"Зразок СЗ про премію"},
+ KPI:{n:"Зразок СЗ про мотивацію (KPI) за регламентом ЗП"},
+ F_REC:{n:"Форма «Рекомендувати кандидата»"},
+ F_MAT:{n:"Форма «Матеріальне забезпечення нового працівника»"},
+ F_IT:{n:"Форма «Заявка на доступи в IT»"},
+ F_SELF:{n:"Форма «Самооцінка працівника за результатами ВТ»"},
+ F_D3:{n:"Форма «Оцінка новачка на 3-й робочий день»"},
+ F_MGR:{n:"Форма «Оцінка працівника безпосереднім керівником»"},
+ F_BK:{n:"Форма «Оцінка працівника керівником БК»"},
+ F_HIRE:{n:"Форма заявки на підбір"},
+ TEAMS:{n:"Teams → «Схвалення» (заявки)"}
+};
+const href=d=>"#";
+const S=[
+{n:"Підбір",s:"від потреби до кандидата",ic:"🔎",c:"#2E5597",reg:["Р003"],inf:["HR_Р003_Інфографіка.png"],
+ emp:[{t:"Рекомендувати кандидата",d:"Знаєте сильного фахівця? Заповніть коротку форму — HR зв’яжеться з кандидатом.",ic:"🙋",doc:"F_REC",lbl:"Заповнити"}],
+ mgr:[{t:"Подати заявку на підбір",d:"Заповніть форму заявки та додайте функціонал посади.",ic:"📝",doc:"F_HIRE",lbl:"Заповнити"},
+      {t:"Пошук і відбір кандидатів",d:"HR перевіряє ШР, шукає кандидатів; ви обираєте фіналіста, далі — перевірка кандидата.",ic:"🧭",doc:"Р003"},
+      {t:"Погодити оффер",d:"Оффер готується за шаблоном Job Offer; ви погоджуєте його без дати виходу, дату встановлює Генеральний директор.",ic:"✅",doc:"JO"}]},
+{n:"Прийом",s:"документи, доступи, забезпечення",ic:"🪪",c:"#2F6FA8",reg:["П001","І001"],inf:["HR_П001_Інфографіка.png","HR_І001_Інфографіка.png"],
+ emp:[{t:"Оформлення на роботу",d:"Які документи подати HR — не пізніше ніж за 1 робочий день до виходу.",ic:"📄",doc:"СПИС"},
+      {t:"Матеріальне забезпечення нового працівника",d:"Техніка, меблі, канцелярія та інше, що потрібно новачку з першого дня.",ic:"🖥️",doc:"F_MAT",lbl:"Заповнити"}],
+ mgr:[{t:"Заявка на доступи в IT",d:"Пошта, Teams, системи і папки — безпосередній керівник подає заявку після згоди кандидата на оффер.",ic:"🔐",doc:"F_IT",lbl:"Заповнити"}]},
+{n:"Адаптація",s:"випробувальний термін",ic:"🌱",c:"#1F8A8A",reg:["Р004"],inf:["HR_Р004_Інфографіка.png"],
+ emp:[{t:"Мій випробувальний термін",d:"Цілі нових працівників, виставлені згідно з регламентом, — знайдіть свої.",ic:"🎯",doc:"ЦІЛІ"},
+      {t:"Самооцінка за результатами ВТ",d:"Заповнює працівник перед підсумковою зустріччю.",ic:"🪞",doc:"F_SELF",lbl:"Заповнити"}],
+ mgr:[{t:"План адаптації і цілі",d:"Бланк плану заповнюєте разом із новачком до кінця 2-го робочого дня.",ic:"🗂️",doc:"ПЛАН"},
+      {t:"Оцінка на 3-й робочий день",d:"Безпосередній керівник: перші враження і готовність робочого місця.",ic:"3️⃣",doc:"F_D3",lbl:"Заповнити"},
+      {t:"Оцінка безпосереднім керівником",d:"Результати за випробувальний термін і рекомендація щодо рішення.",ic:"📋",doc:"F_MGR",lbl:"Заповнити"},
+      {t:"Оцінка керівником БК",d:"Оцінка працівника керівником бізнес-напрямку.",ic:"🧩",doc:"F_BK",lbl:"Заповнити"}]},
+{n:"Робота",s:"щоденні процеси",ic:"💼",c:"#2E8B57",reg:["Р002","ПОЛ001"],inf:["HR_Р002_Інфографіка.png"],
+ emp:[{t:"Відпустка",d:"Заявка в Teams → «Схвалення» → шаблон «Заявка на відпустку», не пізніше ніж за 14 днів.",ic:"🏖️",doc:"Р002"},
+      {t:"Заявки в Teams",d:"Відпустка та інші заявки подаються через застосунок «Схвалення» в Teams.",ic:"📨",doc:"TEAMS",lbl:"Відкрити Teams"},
+      {t:"Відрядження",d:"Як оформити поїздку, витрати і звітність.",ic:"✈️",doc:"ПОЛ001"}],
+ mgr:[{t:"Погодити відпустку",d:"Запит приходить вам у Teams першим, далі — Директору з персоналу.",ic:"📅",doc:"TEAMS",lbl:"Відкрити Teams"},
+      {t:"Направити у відрядження",d:"Погодження поїздки та контроль звітності.",ic:"🧳",doc:"ПОЛ001"}]},
+{n:"Зміни",s:"посада, ЗП, структура",ic:"🔄",c:"#C07A12",reg:["Р001","І002","Р005"],inf:["HR_Р001_Інфографіка.png","HR_І002_Інфографіка.png","HR_Р005_Інфографіка.png"],
+ emp:[{t:"Перехід на іншу посаду",d:"Порядок переведення готується.",ic:"↗️",dev:1}],
+ mgr:[{t:"Нова посада, зміни в ШР",d:"Будь-яка зміна структури чи посади — через штатний розпис.",ic:"🏗️",doc:"Р001"},
+      {t:"СЗ про зміну штатного розпису",d:"Стандартна пояснювальна записка: заповніть «до / після змін» і обґрунтування.",ic:"✍️",doc:"Ш001"},
+      {t:"СЗ про премію",d:"Зразок службової записки про преміювання працівника.",ic:"🏅",doc:"ПРЕМ"},
+      {t:"СЗ про мотивацію (KPI)",d:"Зразок СЗ за регламентом ЗП: хто погоджує, строки подання і виплати.",ic:"📈",doc:"KPI"},
+      {t:"ЗП операційних компаній щомісяця",d:"Порядок погодження і виплати ЗП операційних компаній.",ic:"💳",doc:"Р005"}]},
+{n:"Звільнення",s:"завершення співпраці",ic:"🚪",c:"#8A3B3B",reg:[],inf:[],
+ emp:[{t:"Як звільнитися",d:"Порядок звільнення готується. Зараз — зверніться до HR.",ic:"📤",dev:1}],
+ mgr:[{t:"Передача справ",d:"Порядок передачі справ готується.",ic:"📦",dev:1}]}];
+
+let cur=0,role="all",q="";
+const $=id=>document.getElementById(id),tr=$("track");
+$("alarm").href="#";
+const norm=s=>s.toLowerCase();
+const dn=x=>x.doc?D[x.doc].n:"";
+const match=x=>!q||norm(x.t+" "+x.d+" "+dn(x)+" "+(x.doc||"")).includes(q);
+const hl=s=>{if(!q)return s;const i=norm(s).indexOf(q);return i<0?s:s.slice(0,i)+"<mark>"+s.slice(i,i+q.length)+"</mark>"+s.slice(i+q.length)};
+S.forEach((st,i)=>{const d=document.createElement("div");d.className="st";d.tabIndex=0;d.style.setProperty("--sc",st.c);
+ d.innerHTML=`<div class="dot">${st.ic}</div><span class="num">${i+1}</span><div class="nm">${st.n}</div><div class="sb">${st.s}</div><span class="cnt"></span>`;
+ d.onclick=()=>go(i);d.onkeydown=e=>{if(e.key==="Enter")go(i)};tr.appendChild(d)});
+const items=(st)=>({emp:role==="mgr"?[]:st.emp.filter(match),mgr:role==="emp"?[]:st.mgr.filter(match)});
+function card(x,k){const d=x.doc?D[x.doc]:{};const dev=x.dev||d.dev,ap=d.ap;
+ const st=dev?`<span class="bdg dv">в розробці</span>`:ap?`<span class="bdg ap">на погодженні</span>`:"";
+ const btn=dev||ap?"":`<a class="go" href="${href(d)}">${x.lbl||"Відкрити"} →</a>`;
+ return `<div class="card${dev||ap?" dash":""}" style="animation-delay:${k*70}ms"><div class="ci">${x.ic}</div><div style="flex:1"><h4>${hl(x.t)}</h4><div class="ds">${hl(x.d)}</div><div class="mt">${d.n?`<span class="code dn">${hl(d.n)}</span>`:""}${st}${btn}</div></div></div>`}
+function lane(t,ic,arr,off){return `<div class="lane"><h3><i>${ic}</i>${t}</h3><div class="cards">${arr.length?arr.map((x,k)=>card(x,k+off)).join(""):'<div class="empty">Немає процесів за цим запитом</div>'}</div></div>`}
+function regs(st){let h='<span class="lb">📚 Що регулює розділ:</span>';
+ if(!st.reg.length)h+='<span class="bdg dv">документи в розробці</span>';
+ st.reg.forEach(k=>{const d=D[k];h+=d.ap?`<span class="code dn">${d.n}</span><span class="bdg ap">на погодженні</span>`:`<a class="code dn" href="${href(d)}">${d.n} ↗</a>`});
+ if(st.inf.length)h+=`<button class="ibtn" type="button" id="ib">📊 Інфографіка</button>`;
+ return h}
+function render(){const st=S[cur],it=items(st),p=$("panel");
+ p.style.setProperty("--pc",st.c);$("fill").style.width=(cur/5*100)+"%";$("fill").style.background=st.c;
+ [...tr.querySelectorAll(".st")].forEach((e,i)=>{e.classList.toggle("on",i===cur);e.classList.toggle("done",i<cur);
+   const n=items(S[i]);const c=n.emp.length+n.mgr.length;e.querySelector(".cnt").textContent=c+(c===1?" процес":c<5&&c>0?" процеси":" процесів");e.classList.toggle("hit",!!q&&c>0)});
+ $("pIc").textContent=st.ic;$("pT").textContent=`${cur+1}. ${st.n}`;$("pS").textContent=st.s;
+ $("pR").innerHTML=regs(st);if($("ib"))$("ib").onclick=()=>showInf(st);
+ let h="";if(role!=="mgr")h+=lane("Я працівник","👤",it.emp,0);if(role!=="emp")h+=lane("Я керівник","👥",it.mgr,it.emp.length);
+ const b=$("pB");b.className="body"+(role==="all"?"":" one");b.innerHTML=h;
+ $("prev").disabled=cur===0;$("next").disabled=cur===5}
+function modal(h,sm){$("mc").innerHTML=h;$("mc").parentNode.classList.toggle("sm",!!sm);$("mod").classList.add("on")}
+function showInf(st){modal(`<div class="call"><div style="font-size:44px">📊</div><h3 style="padding:0">Інфографіка: ${st.n}</h3><p>До кожного регламенту є схема процесу на одну сторінку. У демо-версії внутрішні матеріали компанії приховано.</p></div>`,1)}
+$("help").onclick=()=>modal(`<div class="call"><div style="font-size:44px">📞</div><h3 style="padding:0">Не знайшли відповідь?</h3><p>Зателефонуйте HR Director — Валерію</p><a class="big" href="tel:+380985956441">098 595 64 41</a><p>Кузьмінський Валерій Володимирович</p></div>`,1);
+$("mx").onclick=()=>$("mod").classList.remove("on");$("mod").onclick=e=>{if(e.target.id==="mod")$("mod").classList.remove("on")};
+function go(i){cur=Math.max(0,Math.min(5,i));render()}
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("mod").classList.remove("on");if(e.target.id==="q")return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+$("role").onclick=e=>{const b=e.target.closest("button");if(!b)return;role=b.dataset.r;[...$("role").children].forEach(x=>x.classList.toggle("on",x===b));render()};
+$("q").oninput=e=>{q=norm(e.target.value.trim());if(q){const f=S.findIndex(st=>{const n=items(st);return n.emp.length+n.mgr.length});if(f>=0)cur=f}render()};
+render();
+const toast=document.createElement("div");toast.className="toast";document.body.appendChild(toast);let tt;
+document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a||a.getAttribute("href")!=="#")return;e.preventDefault();toast.textContent="Демо-версія: у компанії тут відкривається документ, форма або Teams";toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2600)});
+</script>
+</body>
+</html>
