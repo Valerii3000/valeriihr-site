@@ -479,7 +479,7 @@ section{scroll-margin-top:64px}
 .lead input,.lead select,.lead textarea{font:15px var(--sans);color:var(--text);background:#0b0b0c;border:1px solid #2c2c30;border-radius:10px;padding:12px 13px;width:100%;transition:border-color .2s,box-shadow .2s}
 .lead input:focus,.lead select:focus,.lead textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,189,89,.18)}
 .lead textarea{resize:vertical}.lbtn{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:4px}.lbtn .btn{justify-content:center;padding:0 12px}.lbtn .o{background:#141416;color:#fff;border:1px solid #3a3a3e}
-.lnote{margin:0;font-size:12.5px;color:#8a867d}.lnote.err{color:#ff8a7a}.lnote.ok{color:#8ee0a8;font-size:15px;font-weight:700}.lead .btn:disabled{opacity:.7;cursor:default;transform:none}
+.lnote{margin:0;font-size:12.5px;color:#8a867d}.lnote.err{color:#ff8a7a}.lnote.ok{color:#8ee0a8}
 .cbox .cph{display:none}
 .morebtn{display:none}
 @media(max-width:767px){
@@ -517,9 +517,8 @@ section{scroll-margin-top:64px}
       <label>What you need<select name="t"><option>HR audit</option><option>Full-time HR Director</option><option>Outsourced HR Director</option><option>HR portal or automation</option><option>Other</option></select></label>
       <label>Briefly about the task<textarea name="m" rows="3"></textarea></label>
       <label>Phone or Telegram for a reply<input name="p" autocomplete="tel"></label>
-      <input name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-      <div class="lbtn" style="grid-template-columns:1fr"><button class="btn" type="submit" id="lsend">Send request</button></div>
-      <p class="lnote" id="lnote" role="status">I reply the same day. Your details are used only to contact you.</p>
+      <div class="lbtn"><button class="btn" type="submit" data-via="tg">Send via Telegram</button><button class="btn o" type="submit" data-via="mail">By email</button></div>
+      <p class="lnote" id="lnote">Telegram or your mail app opens with the message ready: just press Send.</p>
     </form>
   </div>
 </section>
@@ -647,18 +646,13 @@ const links=[...n.querySelectorAll('a[href^="#"]')],map=new Map(links.map(a=>[a.
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('act'));const a=map.get(e.target.id);if(a)a.classList.add('act')}}),{rootMargin:'-45% 0px -50% 0px'});
 map.forEach((a,id)=>{const s=document.getElementById(id);if(s)so.observe(s)});}
 
-{const F=document.getElementById('lead'),N=document.getElementById('lnote'),B=document.getElementById('lsend');
-F.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(F),g=k=>(d.get(k)||'').toString().trim();
-if(g('_honey'))return;
+{const F=document.getElementById('lead'),N=document.getElementById('lnote');let via='tg';
+F.querySelectorAll('button[type=submit]').forEach(b=>b.addEventListener('click',()=>via=b.dataset.via));
+F.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(F),g=k=>(d.get(k)||'').toString().trim();
 if(!g('n')){N.textContent="Please enter your name";N.className='lnote err';F.elements.n.focus();return}
-if(!g('p')){N.textContent="Please leave a phone or Telegram so I can reply";N.className='lnote err';F.elements.p.focus();return}
-const L=["Name", "Company", "Request", "Task", "Contact"],body={_subject:"Request from valeriihr.com.ua",_template:'table',_captcha:'false'};
-[['n',0],['c',1],['t',2],['m',3],['p',4]].forEach(([k,i])=>{if(g(k))body[L[i]]=g(k)});
-const t0=B.textContent;B.disabled=true;B.textContent="Sending…";N.className='lnote';N.textContent='';
-try{const r=await fetch('https://formsubmit.co/ajax/ValeriiKuzminskyi@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
-const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;
-F.reset();N.textContent="Thank you! Your request has been sent. I will reply the same day.";N.className='lnote ok';B.textContent='✓'}
-catch(_){N.textContent="Could not send. Please write on Telegram @ValeriiHR or call +38 (098) 595 64 41.";N.className='lnote err';B.textContent=t0;B.disabled=false}});
+const txt=["Hello Valerii! A request from your website.","Name"+': '+g('n'),g('c')&&"Show the calculation"+': '+g('c'),"Request"+': '+g('t'),g('m')&&"Task"+': '+g('m'),g('p')&&"Contact"+': '+g('p')].filter(Boolean).join('\n');
+const u=via==='mail'?'mailto:ValeriiKuzminskyi@gmail.com?subject='+encodeURIComponent("Request from valeriihr.com.ua")+'&body='+encodeURIComponent(txt):'https://t.me/Valeriihr?text='+encodeURIComponent(txt);
+N.textContent="The message is ready. If the app did not open, write directly: @ValeriiHR";N.className='lnote ok';if(via==='mail')location.href=u;else window.open(u,'_blank','noopener')});
 const cg=document.getElementById('calcgo');if(cg)cg.addEventListener('click',()=>{F.elements.m.value='Turnover calculator: '+document.getElementById('c_n').value+' employees, turnover '+document.getElementById('c_t').value+'%, average salary '+document.getElementById('c_s').value+' UAH. Loss ≈ '+document.getElementById('r_tot').textContent+' per month. I would like a breakdown of how to reduce it.';setTimeout(()=>F.elements.n.focus({preventScroll:true}),600)});
 const mk=(t)=>{const b=document.createElement('button');b.type='button';b.className='morebtn';b.textContent=t;return b};
 const eg=document.getElementById('egrid');if(eg&&eg.children.length>6){const b=mk("Show all areas"+' ('+eg.children.length+')');eg.after(b);b.onclick=()=>{eg.classList.add('all');b.remove()}}
