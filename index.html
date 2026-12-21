@@ -222,6 +222,7 @@ section{scroll-margin-top:64px}
           <li>Адаптація: календар підсумкових зустрічей, форми оцінювання, рішення за ВТ</li>
           <li>Картка працівника: історія змін, вартість, документи; доступ за ролями</li>
         </ul>
+        <p class="res"><b>Що це дає бізнесу:</b> власник і CFO бачать штат, ФОП і вартість кожного підрозділу в одному вікні, без запитів до HR і зведення таблиць вручну.</p>
         <div class="tagl"><b>4 напрями</b><b>100 працівників</b><b>автооновлення щомісяця</b></div>
         <a class="btn" href="demo.html" style="margin-top:22px">Відкрити демо-портал і поклацати →</a>
       </div>
@@ -239,6 +240,7 @@ section{scroll-margin-top:64px}
           <li>Дні народження, випробувальні терміни і дані, яких бракує в реєстрі</li>
           <li>Фірмовий стиль і мова бренду: HR-інструмент, яким хочеться користуватися</li>
         </ul>
+        <p class="res"><b>Що це дає бізнесу:</b> HRD, CEO і CFO ухвалюють рішення про зарплати й найм, бачачи повну вартість кожної людини та відділу.</p>
         <div class="tagl"><b>60+ карток</b><b>₴ і $</b><b>історія з 2025 року</b></div>
       </div>
     </div>
@@ -253,6 +255,7 @@ section{scroll-margin-top:64px}
           <li>9 регламентів та інструкцій прямо в розділах і 8 інфографік — кожен процес на одній сторінці</li>
           <li>Режими «Я працівник» і «Я керівник», пошук по всіх документах, статуси «на погодженні» та «в розробці»</li>
         </ul>
+        <p class="res"><b>Що це дає бізнесу:</b> працівник і керівник самі знаходять потрібний регламент чи форму, а HR не відповідає на однакові запитання.</p>
         <a class="btn" href="journey.html" style="margin-top:22px">Відкрити демо «Шлях працівника» →</a>
       </div>
     </div>
@@ -375,7 +378,7 @@ section{scroll-margin-top:64px}
         <p>≈ <span id="r_l"></span> звільнень на місяць · <span id="r_one"></span> за кожне · <span id="r_pc"></span> місячного ФОП</p>
         <div class="split" id="r_sp"></div>
         <div class="save">Якщо знизити плинність на третину, економія становитиме <b id="r_sv"></b> щомісяця, або <b id="r_sy"></b> на рік.</div>
-        <a class="btn" href="#contact" style="margin-top:20px">Обговорити, як знизити плинність</a>
+        <a class="btn" href="#lead" id="calcgo" style="margin-top:20px">Отримати розбір для моєї компанії →</a>
         <p class="asm">Вартість одного звільнення = найм (1 ЗП) + простій вакансії (50% ЗП за дні простою) + понаднормові колег (25% ЗП за дні простою) + адаптація (50% ЗП за кожен місяць) + час керівника й наставника (15% ЗП за місяць) + навчання (30% ЗП) + помилки в перші місяці (10% ЗП за місяць) + оформлення звільнення й компенсація відпустки (30% ЗП) + втрата знань і зв’язків (25% ЗП). Прийнято: вакансія відкрита 30 днів, адаптація триває 3 місяці. Коефіцієнти орієнтовні, для вашої компанії розрахую точно.</p>
       </div>
     </div>
@@ -465,6 +468,29 @@ section{scroll-margin-top:64px}
   </div>
 </section>
 
+<section id="free" style="padding:20px 0 40px"><div class="wrap"><div class="freeb rv"><div><p class="kick" style="margin:0 0 6px">Безкоштовно</p><h3>Чек-лист «HR-аудит за 30 хвилин»</h3><p>30 запитань для власника та CEO: де HR допомагає бізнесу рости, а де гальмує. 6 блоків, підрахунок балів і що робити з результатом.</p></div><a class="btn" href="files/HR-audit-checklist.pdf" download>⬇ Завантажити PDF</a></div></div></section>
+<style>
+.res{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:#141210;border-radius:0 10px 10px 0;color:#e8e2d6;font-size:14.5px}.res b{color:var(--gold2)}
+.freeb{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:26px 30px;border:1px solid #3a3020;border-radius:20px;background:linear-gradient(90deg,#1d1810,#0f0f11)}
+.freeb h3{font:600 30px/1.1 var(--serif);margin:0 0 8px}.freeb p{margin:0;color:var(--mute);max-width:620px}
+.lead{background:var(--card);border:1px solid #26262a;border-radius:20px;padding:26px;display:grid;gap:12px;align-self:start}
+.lead h3{font:600 28px var(--serif);margin:0 0 4px}
+.lead label{display:grid;gap:5px;font-size:13px;color:var(--mute);font-weight:600}
+.lead input,.lead select,.lead textarea{font:15px var(--sans);color:var(--text);background:#0b0b0c;border:1px solid #2c2c30;border-radius:10px;padding:12px 13px;width:100%;transition:border-color .2s,box-shadow .2s}
+.lead input:focus,.lead select:focus,.lead textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,189,89,.18)}
+.lead textarea{resize:vertical}.lbtn{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:4px}.lbtn .btn{justify-content:center;padding:0 12px}.lbtn .o{background:#141416;color:#fff;border:1px solid #3a3a3e}
+.lnote{margin:0;font-size:12.5px;color:#8a867d}.lnote.err{color:#ff8a7a}.lnote.ok{color:#8ee0a8}
+.cbox .cph{display:none}
+.morebtn{display:none}
+@media(max-width:767px){
+ .morebtn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:none;border:1px solid #3a3020;color:var(--gold);border-radius:999px;padding:9px 16px;font:700 13.5px var(--sans);cursor:pointer}
+ #egrid:not(.all)>*:nth-child(n+7){display:none}
+ .job:not(.op) ul{display:none}.job .morebtn{margin-top:8px;padding:6px 12px;font-size:12.5px}
+ #r_sp:not(.op){display:none}.asm{display:none}
+ .freeb{padding:22px 20px}.freeb .btn{width:100%;justify-content:center}
+ .lead{padding:20px}.lbtn{grid-template-columns:1fr}.clist .ci a{font-size:15px}
+}
+</style>
 <section id="contact">
   <div class="wrap cbox">
     <div>
@@ -484,7 +510,16 @@ section{scroll-margin-top:64px}
         <a href="https://www.instagram.com/vk_valerii/" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
-    <div class="cph rv"><img src="img/i16.webp" alt="Валерій Кузьмінський проводить тренінг"></div>
+    <form class="lead rv" id="lead" novalidate>
+      <h3>Залиште заявку</h3>
+      <label>Ваше ім’я<input name="n" autocomplete="name" required></label>
+      <label>Компанія<input name="c" autocomplete="organization"></label>
+      <label>Що потрібно<select name="t"><option>HR-аудит</option><option>HR Director у штат</option><option>HR-директор на аутсорсі</option><option>HR-портал або автоматизація</option><option>Інше</option></select></label>
+      <label>Коротко про задачу<textarea name="m" rows="3"></textarea></label>
+      <label>Телефон або Telegram для відповіді<input name="p" autocomplete="tel"></label>
+      <div class="lbtn"><button class="btn" type="submit" data-via="tg">Надіслати в Telegram</button><button class="btn o" type="submit" data-via="mail">На email</button></div>
+      <p class="lnote" id="lnote">Відкриється Telegram або пошта з готовим повідомленням: залишиться натиснути «Надіслати».</p>
+    </form>
   </div>
 </section>
 
@@ -610,6 +645,19 @@ up.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 const links=[...n.querySelectorAll('a[href^="#"]')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('act'));const a=map.get(e.target.id);if(a)a.classList.add('act')}}),{rootMargin:'-45% 0px -50% 0px'});
 map.forEach((a,id)=>{const s=document.getElementById(id);if(s)so.observe(s)});}
+
+{const F=document.getElementById('lead'),N=document.getElementById('lnote');let via='tg';
+F.querySelectorAll('button[type=submit]').forEach(b=>b.addEventListener('click',()=>via=b.dataset.via));
+F.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(F),g=k=>(d.get(k)||'').toString().trim();
+if(!g('n')){N.textContent="Вкажіть, будь ласка, ім’я";N.className='lnote err';F.elements.n.focus();return}
+const txt=["Добрий день, Валерію! Заявка із сайту.","Ім’я"+': '+g('n'),g('c')&&"Показати розрахунок"+': '+g('c'),"Запит"+': '+g('t'),g('m')&&"Задача"+': '+g('m'),g('p')&&"Контакт"+': '+g('p')].filter(Boolean).join('\n');
+const u=via==='mail'?'mailto:ValeriiKuzminskyi@gmail.com?subject='+encodeURIComponent("Заявка із сайту valeriihr.com.ua")+'&body='+encodeURIComponent(txt):'https://t.me/Valeriihr?text='+encodeURIComponent(txt);
+N.textContent="Повідомлення підготовлено. Якщо застосунок не відкрився, напишіть напряму: @ValeriiHR";N.className='lnote ok';if(via==='mail')location.href=u;else window.open(u,'_blank','noopener')});
+const cg=document.getElementById('calcgo');if(cg)cg.addEventListener('click',()=>{F.elements.m.value='Калькулятор плинності: '+document.getElementById('c_n').value+' працівників, плинність '+document.getElementById('c_t').value+'%, середня ЗП '+document.getElementById('c_s').value+' ₴. Втрати ≈ '+document.getElementById('r_tot').textContent+' на місяць. Хочу розбір, як їх знизити.';setTimeout(()=>F.elements.n.focus({preventScroll:true}),600)});
+const mk=(t)=>{const b=document.createElement('button');b.type='button';b.className='morebtn';b.textContent=t;return b};
+const eg=document.getElementById('egrid');if(eg&&eg.children.length>6){const b=mk("Показати всі напрями"+' ('+eg.children.length+')');eg.after(b);b.onclick=()=>{eg.classList.add('all');b.remove()}}
+document.querySelectorAll('.job').forEach(j=>{const ul=j.querySelector('ul');if(!ul)return;const b=mk("Детальніше");ul.after(b);b.onclick=()=>{const o=j.classList.toggle('op');b.textContent=o?"Згорнути":"Детальніше"}});
+const sp=document.getElementById('r_sp');if(sp){const b=mk("Показати розрахунок");sp.before(b);b.onclick=()=>{const o=sp.classList.toggle('op');b.textContent=o?"Сховати розрахунок":"Показати розрахунок"}}}
 </script>
 </body>
 </html>
