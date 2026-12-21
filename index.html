@@ -138,26 +138,53 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
 @media(min-width:901px){.feat.rev{grid-template-columns:1fr 1.5fr}}
 @media(max-width:900px){.feat{grid-template-columns:1fr}.feat.rev .shot{order:-1}.cgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.cgrid{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.gal .g{border-radius:8px;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 1px #26262a;transition:transform .3s,box-shadow .3s;aspect-ratio:16/10}
+.gal .g:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--gold)}
+.gal .g img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.gal.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fx{display:flex;flex-direction:column}
+.tagl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.tagl b{font:600 12px var(--sans);color:var(--gold2);border:1px solid #3a3020;border-radius:999px;padding:4px 10px}
 </style>
 <section id="cases">
   <div class="wrap">
     <p class="kick rv">Кейси</p>
     <h2 class="rv">HR-системи, які я побудував</h2>
-    <p class="lead rv">Не презентації, а робочі інструменти: керівник бачить людей, вартість і рішення в одному вікні. Створено мною з використанням AI для холдингу та групи компаній у 2026 році.</p>
+    <p class="lead rv">Не презентації, а робочі інструменти: керівник бачить людей, вартість і рішення в одному вікні. Створено мною з використанням AI для холдингу, групи компаній і FYOOCHA у 2025–2026 роках.</p>
     <div class="feat">
-      <div class="shot rv" data-full="img/p/p_holding.webp"><img src="img/p/p_holding.webp" alt="Дашборд «Людський капітал холдингу»" loading="lazy"></div>
+      <div class="fx rv"><div class="shot" data-full="img/p/p_holding.webp"><img src="img/p/p_holding.webp" alt="HR-портал «Людський капітал холдингу»" loading="lazy"></div>
+        <div class="gal"><div class="g" data-full="img/p/p_kk_org.webp"><img src="img/p/p_kk_org.webp" alt="Оргструктура" loading="lazy"></div><div class="g" data-full="img/p/p_kk_cards.webp"><img src="img/p/p_kk_cards.webp" alt="Картки працівників" loading="lazy"></div><div class="g" data-full="img/p/p_kk_adapt.webp"><img src="img/p/p_kk_adapt.webp" alt="Адаптація і випробувальний термін" loading="lazy"></div><div class="g" data-full="img/p/p_kk_memos.webp"><img src="img/p/p_kk_memos.webp" alt="Службові записки" loading="lazy"></div></div></div>
       <div class="rv">
         <h3>Людський капітал холдингу</h3>
-        <p style="color:var(--mute);margin:0">Єдиний HR-портал для CEO, CFO і HRD по всіх напрямах холдингу.</p>
+        <p style="color:var(--mute);margin:0">Єдиний HR-портал для власника, CEO, CFO і HRD: 4 напрями, 100 працівників. Дані оновлюються автоматично з реєстру персоналу, ФОП, службових записок і Job offer.</p>
         <ul>
-          <li>Штат vs штатний розпис і відкриті вакансії в реальному часі</li>
-          <li>ФОП за напрямами й контроль бюджету</li>
-          <li>Контроль випробувальних термінів і плинності</li>
+          <li>Огляд: штат, ФОП і вартість для компанії по кожному підрозділу; зарплати приховані до кліку</li>
+          <li>Оргструктура кожного напряму: позиції, вакансії, укомплектованість</li>
+          <li>Службові записки та Job offer: лише погоджені рішення з PDF і DOCX</li>
+          <li>Адаптація: календар підсумкових зустрічей, форми оцінювання, рішення за ВТ</li>
+          <li>Картка працівника: історія змін, вартість, документи; доступ за ролями</li>
         </ul>
+        <div class="tagl"><b>4 напрями</b><b>100 працівників</b><b>автооновлення щомісяця</b></div>
         <a class="btn" href="demo.html" style="margin-top:22px">Відкрити демо-портал і поклацати →</a>
       </div>
     </div>
     <div class="cgrid" id="cgrid"></div>
+    <div class="feat" style="margin-top:28px">
+      <div class="fx rv"><div class="shot" data-full="img/p/p_fy1.webp"><img src="img/p/p_fy1.webp" alt="Портал команди FYOOCHA" loading="lazy"></div>
+        <div class="gal two"><div class="g" data-full="img/p/p_fy2.webp"><img src="img/p/p_fy2.webp" alt="Картка працівника FYOOCHA" loading="lazy"></div><div class="g" data-full="img/p/p_fy3.webp"><img src="img/p/p_fy3.webp" alt="Картки команди FYOOCHA" loading="lazy"></div></div></div>
+      <div class="rv">
+        <h3>Портал команди FYOOCHA</h3>
+        <p style="color:var(--mute);margin:0">Портал карток працівників для HRD, CEO і CFO компанії з відновлення та продажу техніки Apple: 58 людей, 9 відділів, штат і аутсорс.</p>
+        <ul>
+          <li>Скільки коштує кожен відділ: вартість для компанії в ₴ і $ з податками</li>
+          <li>Картка працівника: Job offer, KPI, історія змін зарплати й посад, документи</li>
+          <li>Дні народження, випробувальні терміни і дані, яких бракує в реєстрі</li>
+          <li>Фірмовий стиль і мова бренду: HR-інструмент, яким хочеться користуватися</li>
+        </ul>
+        <div class="tagl"><b>58 карток</b><b>₴ і $</b><b>історія з 2025 року</b></div>
+      </div>
+    </div>
+
     <div class="feat" style="margin-top:28px">
       <div class="shot rv" data-full="img/p/p_journey.webp"><img src="img/p/p_journey.webp" alt="HR-портал «Шлях працівника в компанії»" loading="lazy"></div>
       <div class="rv">
@@ -171,7 +198,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
         <a class="btn" href="journey.html" style="margin-top:22px">Відкрити демо «Шлях працівника» →</a>
       </div>
     </div>
-    <p class="note rv">Інтерфейси показано на демо-даних: імена, суми й назви компаній змінено, персональні дані не розголошуються.</p>
+    <p class="note rv">Інтерфейси показано на знеособлених даних: імена, прізвища, підрозділи, суми й назви компаній змінено, персональні дані не розголошуються.</p>
   </div>
 </section>
 
@@ -441,7 +468,7 @@ b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribut
 n.addEventListener('click',e=>{if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded',false)}});
 
 const cases=[
- ['p_list','Реєстр працівників','Картки всіх працівників зі статусами, грейдами, вартістю й пошуком.'],
+ ['p_payroll','Портал заробітної плати','Нарахування й відомості по 4 напрямах, способи виплати, історія та погодження. Суми приховані до кліку.'],
  ['p_treemap','Карта вартості персоналу','Куди йде ФОП: наочно для CEO та CFO за 5 секунд.'],
  ['p_map','«Шлях працівника»','Інтерактивна карта від найму до звільнення з документами на кожному кроці.']
 ];

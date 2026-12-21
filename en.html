@@ -138,26 +138,53 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
 @media(min-width:901px){.feat.rev{grid-template-columns:1fr 1.5fr}}
 @media(max-width:900px){.feat{grid-template-columns:1fr}.feat.rev .shot{order:-1}.cgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.cgrid{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.gal .g{border-radius:8px;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 1px #26262a;transition:transform .3s,box-shadow .3s;aspect-ratio:16/10}
+.gal .g:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--gold)}
+.gal .g img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.gal.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fx{display:flex;flex-direction:column}
+.tagl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.tagl b{font:600 12px var(--sans);color:var(--gold2);border:1px solid #3a3020;border-radius:999px;padding:4px 10px}
 </style>
 <section id="cases">
   <div class="wrap">
     <p class="kick rv">Case studies</p>
     <h2 class="rv">HR systems I have built</h2>
-    <p class="lead rv">Not slide decks, but working tools: leaders see people, costs and decisions in one window. Built by me with the help of AI for a holding and a group of companies in 2026.</p>
+    <p class="lead rv">Not slide decks, but working tools: leaders see people, costs and decisions in one window. Built by me with the help of AI for a holding, a group of companies and FYOOCHA in 2025–2026.</p>
     <div class="feat">
-      <div class="shot rv" data-full="img/p/p_holding.webp"><img src="img/p/p_holding.webp" alt="“Holding Human Capital” dashboard" loading="lazy"></div>
+      <div class="fx rv"><div class="shot" data-full="img/p/p_holding.webp"><img src="img/p/p_holding.webp" alt="Holding human capital HR portal" loading="lazy"></div>
+        <div class="gal"><div class="g" data-full="img/p/p_kk_org.webp"><img src="img/p/p_kk_org.webp" alt="Org structure" loading="lazy"></div><div class="g" data-full="img/p/p_kk_cards.webp"><img src="img/p/p_kk_cards.webp" alt="Employee cards" loading="lazy"></div><div class="g" data-full="img/p/p_kk_adapt.webp"><img src="img/p/p_kk_adapt.webp" alt="Onboarding and probation" loading="lazy"></div><div class="g" data-full="img/p/p_kk_memos.webp"><img src="img/p/p_kk_memos.webp" alt="Approval memos" loading="lazy"></div></div></div>
       <div class="rv">
-        <h3>Holding Human Capital</h3>
-        <p style="color:var(--mute);margin:0">A single HR portal for the CEO, CFO and HRD across all business lines of the holding.</p>
+        <h3>Holding human capital</h3>
+        <p style="color:var(--mute);margin:0">One HR portal for the owner, CEO, CFO and HRD: 4 business units, 100 employees. Data updates automatically from the HR register, payroll, approval memos and job offers.</p>
         <ul>
-          <li>Headcount vs approved staffing plan and open vacancies in real time</li>
-          <li>Payroll by business line and budget control</li>
-          <li>Probation and turnover tracking</li>
+          <li>Overview: headcount, payroll and cost to the company for every department; salaries hidden until clicked</li>
+          <li>Org structure of each unit: positions, vacancies, staffing level</li>
+          <li>Approval memos and job offers: only approved decisions, with PDF and DOCX</li>
+          <li>Onboarding: calendar of probation reviews, evaluation forms, decisions</li>
+          <li>Employee card: change history, cost, documents; role-based access</li>
         </ul>
-        <a class="btn" href="demo.html" style="margin-top:22px">Open the live demo portal (UA interface) →</a>
+        <div class="tagl"><b>4 business units</b><b>100 employees</b><b>monthly auto-update</b></div>
+        <a class="btn" href="demo.html" style="margin-top:22px">Open the demo portal →</a>
       </div>
     </div>
     <div class="cgrid" id="cgrid"></div>
+    <div class="feat" style="margin-top:28px">
+      <div class="fx rv"><div class="shot" data-full="img/p/p_fy1.webp"><img src="img/p/p_fy1.webp" alt="FYOOCHA team portal" loading="lazy"></div>
+        <div class="gal two"><div class="g" data-full="img/p/p_fy2.webp"><img src="img/p/p_fy2.webp" alt="FYOOCHA employee card" loading="lazy"></div><div class="g" data-full="img/p/p_fy3.webp"><img src="img/p/p_fy3.webp" alt="FYOOCHA team cards" loading="lazy"></div></div></div>
+      <div class="rv">
+        <h3>FYOOCHA team portal</h3>
+        <p style="color:var(--mute);margin:0">An employee-card portal for the HRD, CEO and CFO of a refurbished Apple devices company: 58 people, 9 departments, staff and outsourced.</p>
+        <ul>
+          <li>What each department costs: cost to the company in ₴ and $ including taxes</li>
+          <li>Employee card: job offer, KPIs, salary and position history, documents</li>
+          <li>Birthdays, probation periods and data still missing from the register</li>
+          <li>Brand look and tone of voice: an HR tool people actually want to use</li>
+        </ul>
+        <div class="tagl"><b>58 cards</b><b>₴ and $</b><b>history since 2025</b></div>
+      </div>
+    </div>
+
     <div class="feat" style="margin-top:28px">
       <div class="shot rv" data-full="img/p/p_journey.webp"><img src="img/p/p_journey.webp" alt="HR portal “Employee journey”" loading="lazy"></div>
       <div class="rv">
@@ -171,7 +198,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filt
         <a class="btn" href="journey.html" style="margin-top:22px">Open the “Employee journey” demo (UA) →</a>
       </div>
     </div>
-    <p class="note rv">Interfaces are shown with demo data: names, amounts and company names have been changed; no personal data is disclosed.</p>
+    <p class="note rv">Interfaces are shown with anonymised data: names, departments, amounts and company names have been changed; no personal data is disclosed.</p>
   </div>
 </section>
 
@@ -441,7 +468,7 @@ b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribut
 n.addEventListener('click',e=>{if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded',false)}});
 
 const cases=[
- ['p_list','Employee registry','Profiles of all employees with statuses, grades, cost and search.'],
+ ['p_payroll','Payroll portal','Payroll and pay sheets across 4 business units, payment methods, history and approvals. Amounts hidden until clicked.'],
  ['p_treemap','Staff cost map','Where the payroll goes: clear to the CEO and CFO in 5 seconds.'],
  ['p_map','“Employee Journey”','An interactive map from hiring to exit, with documents at every step.']
 ];
