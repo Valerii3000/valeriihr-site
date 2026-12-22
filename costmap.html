@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Демо: Карта вартості персоналу — Валерій Кузьмінський</title>
+<meta name="description" content="Демо карти вартості персоналу: куди йде фонд оплати праці. Площа плитки дорівнює вартості для компанії. Дані демонстраційні.">
+<link rel="canonical" href="https://valeriihr.com.ua/costmap.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>@view-transition{navigation:auto}</style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Manrope,Arial,"Liberation Sans",sans-serif;background:#0f172a;color:#fff;display:flex;flex-direction:column;min-height:100vh}
+.wrap{flex:1;display:flex;flex-direction:column;padding:26px 30px 18px;max-width:1500px;width:100%;margin:0 auto;min-height:0}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.eb{font-size:12px;letter-spacing:2px;color:#94a3b8;text-transform:uppercase}
+h1{font-size:30px;margin-top:4px}
+.tot{text-align:right}.tot b{font-size:36px;display:block;line-height:1.1}.tot span{color:#94a3b8;font-size:13px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.bar button{font:inherit;font-size:13px;font-weight:700;color:#cbd5e1;background:#1e293b;border:1px solid #334155;border-radius:999px;padding:8px 14px;cursor:pointer;transition:.2s}
+.bar button.on{background:#fff;color:#0f172a;border-color:#fff}
+.bar .sp{flex:1}
+.bar .crumb{color:#94a3b8;font-size:13px}.bar .crumb b{color:#fff}
+#map{position:relative;flex:1;min-height:440px}
+.t{position:absolute;border-radius:12px;padding:14px 16px;overflow:hidden;cursor:pointer;transition:left .5s cubic-bezier(.6,.1,.2,1),top .5s cubic-bezier(.6,.1,.2,1),width .5s cubic-bezier(.6,.1,.2,1),height .5s cubic-bezier(.6,.1,.2,1),filter .2s,opacity .3s;display:flex;flex-direction:column;justify-content:space-between;outline:0 solid #fff}
+.t:hover{filter:brightness(1.14)}.t:focus-visible{outline:3px solid #fff}
+.t b{font-size:17px;line-height:1.2}.t small{font-size:13px;opacity:.85}
+.t.s b{font-size:13px}.t.s small{font-size:11px}.t.xs{padding:8px 9px}.t.xs b{font-size:11px}.t.xs small{display:none}
+.lg{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:#cbd5e1;align-items:center}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.lg span{cursor:pointer}.lg span.off{opacity:.4}
+.lg em{margin-left:auto;color:#94a3b8;font-style:normal}
+.pn{position:fixed;right:0;top:0;bottom:0;width:380px;max-width:100vw;background:#111c33;border-left:1px solid #26334d;padding:26px 24px;transform:translateX(100%);transition:transform .35s cubic-bezier(.6,.1,.2,1);z-index:20;overflow:auto}
+.pn.on{transform:none}
+.pn .x{position:absolute;right:14px;top:12px;background:none;border:0;color:#94a3b8;font-size:26px;cursor:pointer}
+.pn .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:14px}
+.pn h2{font-size:21px}.pn .ro{color:#94a3b8;margin:4px 0 18px;font-size:14px}
+.pn dl{display:grid;grid-template-columns:1fr auto;gap:10px 14px;font-size:14px;border-top:1px solid #26334d;padding-top:16px}
+.pn dt{color:#94a3b8}.pn dd{font-weight:700;text-align:right}
+.pn .sum{margin-top:16px;background:#1e293b;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;font-weight:800}
+.pn ul{list-style:none;margin-top:14px}.pn li{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #26334d;font-size:14px;cursor:pointer}.pn li:hover{color:#FFBD59}
+.pn .hint{color:#94a3b8;font-size:12px;margin-top:16px;line-height:1.5}
+.dpill{background:#000;border:1px solid #334155;color:#dfe7f5;font-size:13px;padding:8px 14px;border-radius:999px;display:flex;gap:10px}
+.dpill a{color:#FFBD59;font-weight:bold;text-decoration:none}
+@media(max-width:700px){.wrap{padding:16px 12px 60px}h1{font-size:21px}.tot{text-align:left}.tot b{font-size:26px}#map{min-height:620px}.t{padding:9px 10px;border-radius:9px}.t b{font-size:13px}.t small{font-size:11px}.lg em{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.t,.pn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd"><div><div class="eb">Карта вартості персоналу · Листопад 2026</div><h1>Куди йде ФОП керуючої компанії</h1></div>
+    <div class="tot"><b id="tot"></b><span id="totn"></span></div></div>
+  <div class="bar"><button data-m="dept" class="on">За підрозділами</button><button data-m="ppl">За працівниками</button><span class="crumb" id="crumb"></span><span class="sp"></span><span class="dpill"><span>Демо · дані вигадані</span><a href="./#cases">← На сайт</a></span></div>
+  <div id="map" aria-label="Карта вартості персоналу"></div>
+  <div class="lg" id="lg"></div>
+</div>
+<aside class="pn" id="pn" aria-live="polite"></aside>
+<script>
+(()=>{
+const G=[['fin','Фінансовий напрямок','#1d4ed8'],['acc','Бухгалтерія','#0f766e'],['mgt','Управлінський облік','#7c3aed'],['law','Юридичний відділ','#b45309'],['hr','Персонал та IT','#be185d']];
+const GC=Object.fromEntries(G.map(g=>[g[0],g[2]])),GN=Object.fromEntries(G.map(g=>[g[0],g[1]]));
+/* [імʼя, посада, група, підрозділ, оклад ₴, премія ₴, стаж] — демо-дані */
+const P=[
+['Мороз О.','Фінансовий директор','fin','Керівництво',420000,90000,'3 р. 2 міс.'],
+['Гнатюк В.','Керівник казначейства','fin','Казначейство',118000,12000,'2 р.'],['Савчук Н.','Казначей','fin','Казначейство',74000,6000,'1 р. 4 міс.'],['Бойко Р.','Казначей','fin','Казначейство',70000,5000,'11 міс.'],['Дячук І.','Фахівець з платежів','fin','Казначейство',52000,3000,'7 міс.'],
+['Лук’яненко Д.','Фінансовий менеджер','fin','Фінанси',112000,14000,'1 р. 9 міс.'],['Остапчук М.','Фінансовий аналітик','fin','Фінанси',86000,8000,'1 р.'],['Ярошенко К.','Фінансовий аналітик','fin','Фінанси',68000,4000,'5 міс.'],
+['Сидоренко А.','Головний бухгалтер','acc','Керівництво',168000,22000,'4 р.'],
+['Пономаренко Л.','Заст. головного бухгалтера','acc','Бухгалтерія',104000,9000,'3 р.'],['Кириленко С.','Бухгалтер','acc','Бухгалтерія',66000,4000,'2 р.'],['Нестеренко Н.','Бухгалтер','acc','Бухгалтерія',64000,4000,'1 р. 6 міс.'],['Пилипенко А.','Бухгалтер','acc','Бухгалтерія',62000,3000,'1 р.'],['Вербицька К.','Бухгалтер з обліку','acc','Бухгалтерія',60000,3000,'10 міс.'],['Зінченко О.','Бухгалтер','acc','Бухгалтерія',58000,2000,'8 міс.'],['Швець С.','Бухгалтер первинної документації','acc','Бухгалтерія',48000,2000,'4 міс.'],
+['Шевчук С.','Керівник управлінського обліку','mgt','Керівництво',156000,18000,'2 р. 5 міс.'],
+['Тарасенко П.','Фінансовий контролер','mgt','Управлінський облік',98000,9000,'1 р. 8 міс.'],['Марченко Ю.','Аналітик','mgt','Управлінський облік',82000,6000,'1 р.'],['Гордієнко Т.','Аналітик','mgt','Управлінський облік',76000,5000,'9 міс.'],['Білоус Є.','Економіст','mgt','Управлінський облік',64000,4000,'6 міс.'],['Клименко В.','Економіст','mgt','Управлінський облік',60000,3000,'3 міс.'],
+['Левченко І.','Керівник юридичного відділу','law','Керівництво',128000,12000,'2 р.'],
+['Захарченко В.','Старший юрист','law','Юристи',94000,7000,'1 р. 7 міс.'],['Бабич В.','Юрист','law','Юристи',72000,4000,'1 р.'],['Соловйов Г.','Юрист','law','Юристи',66000,3000,'6 міс.'],
+['Петренко Т.','HR Director','hr','Керівництво',140000,15000,'1 р.'],
+['Романюк Д.','HR-менеджер','hr','HR',70000,5000,'9 міс.'],['Олійник Я.','Рекрутер','hr','HR',58000,6000,'5 міс.'],
+['Кравець Б.','Керівник IT','hr','IT',96000,8000,'2 р.'],['Мельничук Л.','Системний адміністратор','hr','IT',68000,4000,'1 р. 2 міс.'],['Федоренко З.','Фахівець техпідтримки','hr','IT',46000,2000,'4 міс.']
+].map((r,i)=>{const pay=r[4]+r[5],tax=Math.round(r[4]*.22/100)*100;return{id:i,name:r[0],role:r[1],g:r[2],d:r[3],fix:r[4],bon:r[5],tax,cost:pay+tax,ten:r[6]}});
+const f=n=>Math.round(n).toLocaleString('uk-UA').replace(/\u00a0/g,' ')+' ₴';
+const TOT=P.reduce((a,p)=>a+p.cost,0);
+document.getElementById('tot').textContent=(TOT/1e6).toFixed(2).replace('.',',')+' млн ₴';
+document.getElementById('totn').textContent=P.length+' працівники · площа = вартість для компанії';
+let mode='dept',off=new Set(),zoom=null;
+const M=document.getElementById('map'),PN=document.getElementById('pn');
+/* squarified treemap */
+function sq(items,x,y,w,h,out){items=items.slice();let total=items.reduce((a,i)=>a+i.v,0);
+ while(items.length){const short=Math.min(w,h);let row=[],rs=0,best=Infinity,i=0;
+  for(;i<items.length;i++){const s2=rs+items[i].v,area=s2/total*w*h,len=area/short;let worst=0;for(const r of row.concat(items[i])){const a=r.v/total*w*h,o=a/len;worst=Math.max(worst,Math.max(len/o,o/len))}if(worst>best)break;best=worst;row.push(items[i]);rs=s2}
+  const area=rs/total*w*h,len=area/short;let o=0;
+  for(const r of row){const a=r.v/rs*short;if(w>=h)out.push({...r,x,y:y+o,w:len,h:a});else out.push({...r,x:x+o,y,w:a,h:len});o+=a}
+  if(w>=h){x+=len;w-=len}else{y+=len;h-=len}total-=rs;items=items.slice(row.length)}return out}
+function tiles(){const ppl=P.filter(p=>!off.has(p.g)&&(!zoom||(p.g===zoom.g&&p.d===zoom.d)));
+ if(mode==='ppl'||zoom)return ppl.map(p=>({k:'p'+p.id,v:p.cost,c:GC[p.g],t:p.role+' · '+p.name,s:f(p.cost),p}));
+ const m=new Map();ppl.forEach(p=>{if(p.d==='Керівництво')m.set('p'+p.id,{k:'p'+p.id,v:p.cost,c:GC[p.g],t:p.role+' · '+p.name,s:f(p.cost)+' · '+Math.round(p.cost/TOT*100)+'%',p});else{const k=p.g+'|'+p.d,e=m.get(k)||{k,v:0,n:0,c:GC[p.g],grp:{g:p.g,d:p.d}};e.v+=p.cost;e.n++;m.set(k,e)}});
+ return[...m.values()].map(e=>e.grp?{...e,t:e.grp.d+' · '+e.n+' ос.',s:f(e.v)}:e)}
+function draw(){const W=M.clientWidth,H=M.clientHeight,gap=8;
+ const byG=G.map(g=>g[0]).filter(g=>!off.has(g));let list=tiles().sort((a,b)=>b.v-a.v);
+ const lay=sq(list,0,0,W,H,[]),seen=new Set();
+ lay.forEach(t=>{seen.add(t.k);let e=M.querySelector('[data-k="'+CSS.escape(t.k)+'"]');
+  if(!e){e=document.createElement('div');e.className='t';e.dataset.k=t.k;e.tabIndex=0;e.style.cssText=`left:${t.x+t.w/2}px;top:${t.y+t.h/2}px;width:0;height:0;opacity:0`;M.appendChild(e);e.onclick=()=>pick(e.__t);e.onkeydown=ev=>{if(ev.key==='Enter')pick(e.__t)};requestAnimationFrame(()=>requestAnimationFrame(()=>place(e,t,gap)))}else place(e,t,gap);
+  e.__t=t;e.style.background=t.c;e.innerHTML='<b></b><small></small>';e.firstChild.textContent=t.t;e.lastChild.textContent=t.s;e.classList.toggle('s',t.w<190||t.h<110);e.classList.toggle('xs',t.w<110||t.h<64)});
+ M.querySelectorAll('.t').forEach(e=>{if(!seen.has(e.dataset.k))e.remove()});
+ document.getElementById('crumb').innerHTML=zoom?'<b>'+zoom.d+'</b> · '+GN[zoom.g]+' &nbsp;<button id="bk">← Уся компанія</button>':'';const bk=document.getElementById('bk');if(bk)bk.onclick=()=>{zoom=null;draw()}}
+function place(e,t,gap){e.style.left=t.x+'px';e.style.top=t.y+'px';e.style.width=Math.max(0,t.w-gap)+'px';e.style.height=Math.max(0,t.h-gap)+'px';e.style.opacity=1}
+function pick(t){if(t.p)return person(t.p);const ppl=P.filter(p=>p.g===t.grp.g&&p.d===t.grp.d).sort((a,b)=>b.cost-a.cost);
+ PN.innerHTML=`<button class="x" aria-label="Закрити">×</button><div class="av" style="background:${t.c}">${ppl.length}</div><h2>${t.grp.d}</h2><div class="ro">${GN[t.grp.g]} · ${ppl.length} ос.</div><div class="sum"><span>Вартість для компанії</span><span>${f(t.v)}</span></div><ul>${ppl.map(p=>`<li data-i="${p.id}"><span>${p.name}<br><small style="color:#94a3b8">${p.role}</small></span><b>${f(p.cost)}</b></li>`).join('')}</ul><div class="hint">Частка у ФОП компанії: ${(t.v/TOT*100).toFixed(1).replace('.',',')}%. Клік по працівнику — його профіль.</div><button class="bar-b" id="zm" style="margin-top:16px;font:inherit;font-weight:700;background:#fff;color:#0f172a;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;width:100%">Розгорнути підрозділ на карті</button>`;
+ PN.classList.add('on');PN.querySelector('.x').onclick=()=>PN.classList.remove('on');PN.querySelectorAll('li').forEach(l=>l.onclick=()=>person(P[+l.dataset.i]));PN.querySelector('#zm').onclick=()=>{zoom=t.grp;PN.classList.remove('on');draw()}}
+function person(p){PN.innerHTML=`<button class="x" aria-label="Закрити">×</button><div class="av" style="background:${GC[p.g]}">${p.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div><h2>${p.name}</h2><div class="ro">${p.role}<br>${GN[p.g]}${p.d!=='Керівництво'&&p.d!==GN[p.g]?' · '+p.d:''}</div><dl><dt>Оклад</dt><dd>${f(p.fix)}</dd><dt>Премія / KPI</dt><dd>${f(p.bon)}</dd><dt>Податки роботодавця</dt><dd>${f(p.tax)}</dd><dt>Стаж у компанії</dt><dd>${p.ten}</dd><dt>Частка у ФОП</dt><dd>${(p.cost/TOT*100).toFixed(1).replace('.',',')}%</dd></dl><div class="sum"><span>Вартість для компанії</span><span>${f(p.cost)}</span></div><div class="hint">Демо-дані. У робочій версії тут відкривається картка працівника: Job offer, KPI, історія змін зарплати й посад.</div>`;
+ PN.classList.add('on');PN.querySelector('.x').onclick=()=>PN.classList.remove('on')}
+document.querySelectorAll('.bar button[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;zoom=null;document.querySelectorAll('.bar button[data-m]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+const LG=document.getElementById('lg');LG.innerHTML=G.map(g=>`<span data-g="${g[0]}"><i style="background:${g[2]}"></i>${g[1]}</span>`).join('')+'<em>Клік по плитці — профіль · клік по легенді — сховати напрям · демо-дані</em>';
+LG.querySelectorAll('span').forEach(s=>s.onclick=()=>{const g=s.dataset.g;if(off.has(g))off.delete(g);else if(off.size<G.length-1)off.add(g);s.classList.toggle('off',off.has(g));draw()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')PN.classList.remove('on')});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});draw();
+})();
+</script>
+</body>
+</html>

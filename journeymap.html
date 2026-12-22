@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Демо: карта «Шлях працівника» — Валерій Кузьмінський</title>
+<meta name="description" content="Демо інтерактивної карти «Шлях працівника»: від найму до звільнення з документами на кожному кроці. Автор — Валерій Кузьмінський.">
+<link rel="canonical" href="https://valeriihr.com.ua/journeymap.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>@view-transition{navigation:auto}</style>
+<style>
+:root{--navy:#1F3864;--ink:#1d2433;--mut:#6b7689;--line:#dfe5ef;--c:#2E5597;--wood:#f6e3bd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Liberation Sans",sans-serif;color:var(--ink);background:#eef2ec;min-height:100vh;font-size:15px;line-height:1.45}
+.demo{background:#0f1c36;color:#dfe7f5;font-size:13px;padding:9px 16px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;text-align:center}
+.demo a{color:#FFBD59;font-weight:bold;text-decoration:none;white-space:nowrap}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+.hint{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint b{color:var(--navy);margin-right:6px}
+.chip{font:inherit;font-size:13px;font-weight:bold;border:1px solid #c9d3e2;background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;cursor:pointer;transition:.2s}
+.chip.on,.chip:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sc{overflow:auto;border-radius:18px;box-shadow:0 10px 30px rgba(31,56,100,.15);background:#fff}
+.map{position:relative;min-width:900px;aspect-ratio:1400/835;overflow:hidden}
+.map img{position:absolute;left:0;top:0;width:100%;display:block;user-select:none}
+.hs{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:8px;transition:box-shadow .2s,background .2s}
+.hs:hover,.hs:focus-visible{box-shadow:0 0 0 3px #FFBD59,0 0 18px 4px rgba(255,189,89,.7);background:rgba(255,189,89,.18);outline:0}
+.hs.on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--c),0 0 22px 6px rgba(46,85,151,.6);background:rgba(255,255,255,.15)}
+.hs.dn:after{content:"✓";position:absolute;right:-8px;top:-8px;width:18px;height:18px;border-radius:50%;background:#1f9d6b;color:#fff;font:bold 11px/18px Arial;text-align:center}
+.pn{background:#fff;border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(31,56,100,.1);position:sticky;top:14px;min-height:320px}
+.pn .eb{font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:var(--c)}
+.pn h2{font-size:23px;color:var(--navy);margin:4px 0 10px}
+.pn p{color:#3a4458}
+.pn dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:14px 0;font-size:14px;padding:12px 14px;background:#f4f6fa;border-radius:12px}
+.pn dt{color:var(--mut)}.pn dd{font-weight:bold}
+.pn h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);margin:16px 0 8px}
+.doc{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;cursor:pointer;transition:.2s}
+.doc:hover{border-color:var(--c);background:#f5f8fd}.doc:before{content:"📄"}
+.stl{list-style:none}.stl li{margin-bottom:7px}.stl button{width:100%;text-align:left;font:inherit;border:1px solid var(--line);background:var(--wood);border-radius:10px;padding:11px 13px;cursor:pointer;font-weight:bold;color:#5b4320}
+.stl button:hover{filter:brightness(.96)}
+.nav{display:flex;gap:8px;margin-top:16px}.nav button{flex:1;font:inherit;font-weight:bold;font-size:14px;padding:11px;border-radius:10px;border:1px solid #c9d3e2;background:#fff;cursor:pointer;color:var(--navy)}
+.nav button.p{background:var(--navy);color:#fff;border-color:var(--navy)}.nav button[disabled]{opacity:.4;cursor:default}
+.pr{height:6px;border-radius:3px;background:var(--line);margin-top:16px;overflow:hidden}.pr i{display:block;height:100%;background:#1f9d6b;width:0;transition:width .4s}
+.pr+small{color:var(--mut);font-size:12px;display:block;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0f1c36;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:9;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr;padding:12px 10px 30px}.pn{position:static}.sc:after{content:""}.swipe{display:block!important}}
+.swipe{display:none;grid-column:1/-1;color:var(--mut);font-size:12px;text-align:center;margin:-8px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Демо-версія · карта шляху працівника з документами на кожному кроці · приклади документів умовні</span><a href="./#cases">← Повернутися на сайт</a></div>
+<main class="wrap">
+  <div class="hint"><b>Етапи:</b><span id="chips"></span></div>
+  <div class="sc"><div class="map" id="map"><img src="img/p/p_map.webp" alt="Карта «Шлях працівника»: Брама, Табір новачка, Гора зростання, Перехрестя змін, Міст прощання" draggable="false"></div></div>
+  <div class="swipe">← Гортайте карту вбік · натискайте на таблички →</div>
+  <aside class="pn" id="pn" aria-live="polite"></aside>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const S=[{"n":"1","t":"Брама","s":"Рекрутинг","b":[9.285714285714286,26.057142857142857,11.428571428571429,7.7714285714285705],"st":[{"t":"Вакансія","b":[3.0,54.400000000000006,13.142857142857142,4.114285714285714],"d":"Керівник подає заявку на підбір, HR погоджує профіль посади, бюджет і строки закриття.","o":"Керівник підрозділу + HR","w":"2 робочі дні","docs":["Заявка на підбір персоналу","Профіль посади","Текст вакансії"]},{"t":"Відбір","b":[3.0,59.08571428571429,13.142857142857142,4.114285714285714],"d":"Рекрутер формує воронку: пошук, скринінг резюме, телефонне інтерв’ю за єдиним чек-листом.","o":"Рекрутер","w":"до 10 робочих днів","docs":["Чек-лист скринінгу","Воронка кандидатів","Шаблон відмови кандидату"]},{"t":"Співбесіди","b":[3.0,63.88571428571429,13.142857142857142,4.228571428571429],"d":"Структуроване інтерв’ю з HR і керівником, оцінка за компетенціями, тестове завдання за потреби.","o":"HR + керівник","w":"3–5 робочих днів","docs":["Гайд інтерв’ю за компетенціями","Лист оцінки кандидата","Перевірка рекомендацій"]},{"t":"Офер і згода","b":[3.0,68.57142857142857,13.142857142857142,4.228571428571429],"d":"Погодження умов, Job offer кандидату, збір документів і підготовка до першого дня.","o":"HR Director","w":"1–2 дні","docs":["Job offer","Перелік документів для оформлення","Повідомлення IT та АГВ про вихід"]}]},{"n":"2","t":"Табір новачка","s":"Адаптація","b":[32.714285714285715,43.42857142857143,14.785714285714285,6.2857142857142865],"st":[{"t":"Знайомство","b":[40.35714285714286,52.22857142857143,10.142857142857142,3.7714285714285714],"d":"Перший день: welcome-зустріч, знайомство з командою, робоче місце й доступи готові до приходу.","o":"HR + керівник","w":"день 1","docs":["Welcome-лист новачку","Чек-лист першого дня","Презентація про компанію"]},{"t":"Навчання","b":[40.35714285714286,56.8,10.142857142857142,3.8857142857142852],"d":"Вступне навчання: продукт, процеси, системи. План на перші два тижні.","o":"Керівник + наставник","w":"тижні 1–2","docs":["План адаптації","Матеріали вступного навчання","Тест на знання продукту"]},{"t":"Наставник","b":[40.35714285714286,61.142857142857146,10.142857142857142,3.7714285714285714],"d":"За новачком закріплюють наставника: щотижневі зустрічі, відповіді на запитання, зворотний зв’язок.","o":"Наставник","w":"увесь випробувальний","docs":["Пам’ятка наставника","Шаблон щотижневої зустрічі"]},{"t":"Перевірка","b":[40.35714285714286,65.37142857142857,10.142857142857142,4.0],"d":"Підсумок випробувального терміну: виконання задач, рішення керівника, зворотний зв’язок новачка.","o":"Керівник + HR","w":"за 2 тижні до кінця терміну","docs":["Задачі на випробувальний термін","Форма підсумкової оцінки","Опитування новачка"]}]},{"n":"3","t":"Гора зростання","s":"Розвиток","b":[52.85714285714286,23.771428571428572,17.5,7.085714285714285],"st":[{"t":"Цілі","b":[63.21428571428571,32.91428571428571,11.071428571428571,3.8857142857142852],"d":"Цілі на квартал і рік: KPI або OKR, узгоджені з керівником і прив’язані до цілей підрозділу.","o":"Керівник","w":"щокварталу","docs":["KPI-лист","Шаблон OKR","Положення про мотивацію"]},{"t":"Навчання","b":[63.21428571428571,37.142857142857146,11.071428571428571,3.8857142857142852],"d":"Індивідуальний план розвитку: внутрішні тренінги, зовнішні курси, бюджет на навчання.","o":"HR + керівник","w":"раз на пів року","docs":["Індивідуальний план розвитку","Заявка на навчання","Каталог навчання"]},{"t":"Оцінювання","b":[63.21428571428571,41.37142857142857,11.071428571428571,3.8857142857142852],"d":"Регулярна оцінка результатів і компетенцій, розмова один на один, план на наступний період.","o":"Керівник","w":"двічі на рік","docs":["Форма самооцінки","Форма оцінки керівником","Регламент оцінювання"]},{"t":"Кар’єра","b":[63.21428571428571,45.6,11.071428571428571,3.7714285714285714],"d":"Кар’єрні треки й грейди: що потрібно для наступного рівня і як переглядається зарплата.","o":"HR Director","w":"щороку","docs":["Матриця грейдів","Кар’єрні треки","Регламент перегляду зарплат"]}]},{"n":"4","t":"Перехрестя змін","s":"Зміни","b":[79.42857142857143,35.65714285714286,13.071428571428573,9.142857142857142],"st":[{"t":"Зміна ролі","b":[83.71428571428572,46.97142857142857,13.428571428571429,4.0],"d":"Зміна функціоналу в межах підрозділу: оновлення посадових обов’язків і цілей.","o":"Керівник + HR","w":"до 5 робочих днів","docs":["Службова записка","Оновлений профіль посади"]},{"t":"Переведення","b":[83.71428571428572,51.31428571428571,13.428571428571429,4.0],"d":"Перехід в інший підрозділ: погодження двох керівників, передача справ, адаптація на новому місці.","o":"HR","w":"до 10 робочих днів","docs":["Заява на переведення","Акт передачі справ","План адаптації на новій посаді"]},{"t":"Підвищення","b":[83.71428571428572,55.54285714285714,13.428571428571429,4.0],"d":"Підвищення посади або грейду за результатами оцінювання, перегляд умов оплати.","o":"Керівник + HR Director","w":"за підсумками оцінки","docs":["Подання на підвищення","Job offer на нову посаду"]},{"t":"Відпустка","b":[83.71428571428572,59.885714285714286,13.428571428571429,3.8857142857142852],"d":"Планування й оформлення відпусток, заміщення на час відсутності.","o":"Працівник + керівник","w":"заява за 14 днів","docs":["Графік відпусток","Заява на відпустку","Правила заміщення"]}]},{"n":"5","t":"Міст прощання","s":"Вихід","b":[75.14285714285714,70.62857142857143,16.428571428571427,6.857142857142858],"st":[{"t":"Звільнення","b":[80.35714285714286,77.37142857142857,13.357142857142856,3.8857142857142852],"d":"Заява, погодження дати, план закриття задач. Спокійно й з повагою до людини.","o":"Керівник + HR","w":"2 тижні","docs":["Заява на звільнення","Чек-лист звільнення","Обхідний лист"]},{"t":"Вихідне інтерв’ю","b":[80.35714285714286,81.48571428571428,13.357142857142856,3.8857142857142852],"d":"Розмова з HR про причини виходу. Відповіді узагальнюються й ідуть у звіт з плинності.","o":"HR","w":"останній тиждень","docs":["Анкета exit-інтерв’ю","Звіт про причини звільнень"]},{"t":"Передача знань","b":[80.35714285714286,85.6,13.357142857142856,3.8857142857142852],"d":"Передача справ, доступів і документів наступнику або керівнику.","o":"Працівник + керівник","w":"до останнього дня","docs":["Акт передачі справ","Перелік доступів до закриття"]},{"t":"Розрахунок","b":[80.35714285714286,89.71428571428571,13.357142857142856,3.7714285714285714],"d":"Остаточний розрахунок, документи про роботу, закриття доступів в останній день.","o":"Бухгалтерія + HR","w":"останній робочий день","docs":["Розрахунковий лист","Довідка про доходи","Лист-подяка"]}]}];
+const M=document.getElementById('map'),PN=document.getElementById('pn'),C=document.getElementById('chips');
+const flat=[];S.forEach((s,i)=>s.st.forEach((x,j)=>flat.push([i,j])));
+const seen=new Set();let cur=null;
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pos=(e,b)=>{e.style.left=b[0]+'%';e.style.top=(b[1]*875/835)+'%';e.style.width=b[2]+'%';e.style.height=(b[3]*875/835)+'%'};
+S.forEach((s,i)=>{const h=document.createElement('button');h.className='hs';h.type='button';h.setAttribute('aria-label','Етап '+s.n+': '+s.t+' — '+s.s);pos(h,s.b);h.onclick=()=>stage(i);h.dataset.k='s'+i;M.appendChild(h);
+ s.st.forEach((x,j)=>{const b=document.createElement('button');b.className='hs';b.type='button';b.setAttribute('aria-label',s.t+': '+x.t);pos(b,x.b);b.onclick=()=>step(i,j);b.dataset.k=i+'-'+j;M.appendChild(b)});
+ const c=document.createElement('button');c.className='chip';c.type='button';c.textContent=s.n+'. '+s.t;c.onclick=()=>stage(i,true);C.appendChild(c)});
+const mark=k=>{M.querySelectorAll('.hs').forEach(e=>{e.classList.toggle('on',e.dataset.k===k);e.classList.toggle('dn',seen.has(e.dataset.k))});[...C.children].forEach((c,i)=>c.classList.toggle('on',k!=null&&(k==='s'+i||k.startsWith(i+'-'))))};
+const prog=()=>`<div class="pr"><i style="width:${seen.size/flat.length*100}%"></i></div><small>Пройдено кроків: ${seen.size} з ${flat.length}</small>`;
+const reveal=k=>{const e=M.querySelector('[data-k="'+k+'"]');if(e&&M.parentElement.scrollWidth>M.parentElement.clientWidth)M.parentElement.scrollTo({left:e.offsetLeft-M.parentElement.clientWidth/2+e.offsetWidth/2,behavior:'smooth'})};
+function intro(){mark(null);PN.innerHTML=`<div class="eb">Шлях працівника</div><h2>Ваша пригода. Наш спільний шлях</h2><p>П’ять етапів — від першого контакту до прощання. Натисніть на табличку на карті: побачите, що відбувається на цьому кроці, хто відповідає, строки й документи.</p><h3>Етапи</h3><ul class="stl">${S.map((s,i)=>`<li><button type="button" data-i="${i}">${s.n}. ${esc(s.t)} — ${esc(s.s)}</button></li>`).join('')}</ul><div class="nav"><button type="button" class="p" id="go">Пройти шлях від початку →</button></div>${prog()}`;
+ PN.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>stage(+b.dataset.i,true));PN.querySelector('#go').onclick=()=>step(0,0,true)}
+function stage(i,sc){const s=S[i];mark('s'+i);if(sc)reveal('s'+i);PN.innerHTML=`<div class="eb">Етап ${s.n} з ${S.length} · ${esc(s.s)}</div><h2>${esc(s.t)}</h2><p>Оберіть крок етапу:</p><ul class="stl" style="margin-top:12px">${s.st.map((x,j)=>`<li><button type="button" data-j="${j}">${seen.has(i+'-'+j)?'✓ ':''}${esc(x.t)}</button></li>`).join('')}</ul><div class="nav"><button type="button" id="all">← Усі етапи</button><button type="button" class="p" id="st">Почати етап →</button></div>${prog()}`;
+ PN.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>step(i,+b.dataset.j,true));PN.querySelector('#all').onclick=intro;PN.querySelector('#st').onclick=()=>step(i,0,true)}
+function step(i,j,sc){const s=S[i],x=s.st[j],k=i+'-'+j;seen.add(k);mark(k);if(sc)reveal(k);const n=flat.findIndex(f=>f[0]===i&&f[1]===j);
+ PN.innerHTML=`<div class="eb">Етап ${s.n} · ${esc(s.t)} · крок ${j+1} з ${s.st.length}</div><h2>${esc(x.t)}</h2><p>${esc(x.d)}</p><dl><dt>Відповідає</dt><dd>${esc(x.o)}</dd><dt>Строк</dt><dd>${esc(x.w)}</dd></dl><h3>Документи кроку</h3>${x.docs.map(d=>`<button type="button" class="doc">${esc(d)}</button>`).join('')}<div class="nav"><button type="button" id="pv" ${n===0?'disabled':''}>← Назад</button><button type="button" class="p" id="nx">${n===flat.length-1?'Шлях пройдено ✓':'Наступний крок →'}</button></div>${prog()}`;
+ PN.querySelectorAll('.doc').forEach(d=>d.onclick=()=>toast('Демо-версія: у компанії тут відкривається документ «'+d.textContent+'»'));
+ PN.querySelector('#pv').onclick=()=>{const f=flat[n-1];step(f[0],f[1],true)};PN.querySelector('#nx').onclick=()=>{if(n===flat.length-1){intro();toast('Шлях пройдено: усі '+flat.length+' кроків')}else{const f=flat[n+1];step(f[0],f[1],true)}};
+ if(sc&&innerWidth<=1000)PN.scrollIntoView({behavior:'smooth',block:'nearest'})}
+intro();
+})();
+</script>
+</body>
+</html>
