@@ -192,6 +192,7 @@ section{scroll-margin-top:64px}
 .cgrid .shot{aspect-ratio:16/11}.cgrid .shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
 .cs h4{font:700 17px var(--sans);margin:16px 0 4px}
 .cs p{margin:0;color:var(--mute);font-size:14.5px}
+.cgrid{row-gap:44px}.cs{display:flex;flex-direction:column}.csb{align-self:flex-start;margin-top:14px;padding:9px 16px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font:700 13.5px var(--sans);text-decoration:none;transition:.25s}.csb:hover{background:var(--gold);color:#000}
 .note{margin-top:34px;color:#6f6b63;font-size:13px}
 @media(min-width:901px){.feat.rev{grid-template-columns:1fr 1.5fr}}
 @media(max-width:900px){.feat{grid-template-columns:1fr}.feat.rev .shot{order:-1}.cgrid{grid-template-columns:1fr 1fr}}
@@ -228,51 +229,6 @@ section{scroll-margin-top:64px}
       </div>
     </div>
     <div class="cgrid" id="cgrid"></div>
-    <div class="feat" style="margin-top:28px">
-      <div class="fx rv"><div class="shot" data-full="img/p/p_fy1.webp"><img src="img/p/p_fy1.webp" alt="Team portal" loading="lazy"></div>
-        <div class="gal two"><div class="g" data-full="img/p/p_fy2.webp"><img src="img/p/p_fy2.webp" alt="Employee card" loading="lazy"></div><div class="g" data-full="img/p/p_fy3.webp"><img src="img/p/p_fy3.webp" alt="Team cards" loading="lazy"></div></div></div>
-      <div class="rv">
-        <h3>Team portal</h3>
-        <p style="color:var(--mute);margin:0">An employee-card portal for the HRD, CEO and CFO of a retail and service company: 60+ people, 9 departments, staff and outsourced.</p>
-        <ul>
-          <li>What each department costs: cost to the company in ₴ and $ including taxes</li>
-          <li>Employee card: job offer, KPIs, salary and position history, documents</li>
-          <li>Birthdays, probation periods and data still missing from the register</li>
-          <li>Brand look and tone of voice: an HR tool people actually want to use</li>
-        </ul>
-        <p class="bval"><b>Business value:</b> the HRD, CEO and CFO decide on pay and hiring while seeing the full cost of every person and department.</p>
-        <div class="tagl"><b>60+ cards</b><b>₴ and $</b><b>history since 2025</b></div>
-      </div>
-    </div>
-
-    <div class="feat" style="margin-top:28px">
-      <div class="shot rv" data-full="img/p/p_journey.webp"><img src="img/p/p_journey.webp" alt="HR portal “Employee journey”" loading="lazy"></div>
-      <div class="rv">
-        <h3>Employee journey portal</h3>
-        <p style="color:var(--mute);margin:0">An interactive map of every HR document, from hiring to exit, in one window.</p>
-        <ul>
-          <li>6 journey stages and 26 processes with templates, forms and requests</li>
-          <li>9 policies and instructions inside each stage, plus 8 infographics showing every process on one page</li>
-          <li>“I’m an employee” and “I’m a manager” modes, search across all documents, “in approval” and “in progress” statuses</li>
-        </ul>
-        <p class="bval"><b>Business value:</b> employees and managers find the right policy or form themselves, and HR stops answering the same questions.</p>
-        <a class="btn" href="journey.html" style="margin-top:22px">Open the “Employee journey” demo (UA) →</a>
-      </div>
-    </div>
-    <div class="feat" style="margin-top:28px">
-      <div class="shot rv" data-full="img/p/p_request.webp"><img src="img/p/p_request.webp" alt="HR tool “Hiring request”" loading="lazy"></div>
-      <div class="rv">
-        <h3>Hiring request form</h3>
-        <p style="color:var(--mute);margin:0">An online form for hiring managers: fill it in and get a standardised request as a Word file.</p>
-        <ul>
-          <li>6 sections: role, responsibilities, requirements, terms and budget, travel, approval</li>
-          <li>Completion indicator, required fields, auto-saved draft</li>
-          <li>A ready DOCX document with a sign-off block in one click</li>
-        </ul>
-        <p class="bval"><b>Business value:</b> the recruiter gets a complete request with budget and probation goals up front, with no back-and-forth, so the search starts sooner.</p>
-        <a class="btn" href="request.html" style="margin-top:22px">Try the hiring request form (UA) →</a>
-      </div>
-    </div>
     <p class="note rv">Interfaces are shown with anonymised data: names, departments, amounts and company names have been changed; no personal data is disclosed.</p>
   </div>
 </section>
@@ -576,9 +532,12 @@ document.querySelectorAll('.pj').forEach(a=>a.href=PJ);
 const cases=[
  ['p_payroll','Payroll portal','Payroll and pay sheets across 4 business units, payment methods, history and approvals. Amounts hidden until clicked.'],
  ['p_treemap','Staff cost map','Where the payroll goes: clear to the CEO and CFO in 5 seconds.'],
- ['p_map','“Employee Journey”','An interactive map from hiring to exit, with documents at every step.']
+ ['p_map','“Employee Journey”','An interactive map from hiring to exit, with documents at every step.'],
+ ['p_fy1','Team portal','Employee cards for the HRD, CEO and CFO: cost of each department in ₴ and $, KPIs, pay and role history.'],
+ ['p_journey','Employee journey portal','Every HR document in one window: 6 stages, 26 processes, policies, templates and forms.','journey.html','Open the demo (UA) →'],
+ ['p_request','Hiring request form','A manager fills in an online form and gets a standardised request as a Word file in one click.','request.html','Try the form (UA) →']
 ];
-document.getElementById('cgrid').innerHTML=cases.map(([f,t,d])=>`<div class="cs rv"><div class="shot" data-full="img/p/${f}.webp"><img src="img/p/${f}.webp" alt="${t}" loading="lazy"></div><h4>${t}</h4><p>${d}</p></div>`).join('');
+document.getElementById('cgrid').innerHTML=cases.map(([f,t,d,h,l])=>`<div class="cs rv"><div class="shot" data-full="img/p/${f}.webp"><img src="img/p/${f}.webp" alt="${t}" loading="lazy"></div><h4>${t}</h4><p>${d}</p>${h?`<a class="csb" href="${h}">${l}</a>`:''}</div>`).join('');
 
 const jobs=[
  {t:'HR Director',co:'Industrial holding and group of companies (NDA)',yr:'2026 – present',w:['HR portal for CEO/CFO','payroll portal','HR policies'],li:['Building the holding’s HR function: org structure, staffing plan, payroll and people budget by business line.','Created a single “Human Capital” HR portal: employee registry, cost map, approval queue, probation tracking.','Launched a payroll portal with automatic generation of payroll sheets and employee cards.','Developed a set of HR policies: onboarding and probation, staffing plan, payroll approval and payment.','Brought AI tools into everyday HR work.']},

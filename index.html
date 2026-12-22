@@ -192,6 +192,7 @@ section{scroll-margin-top:64px}
 .cgrid .shot{aspect-ratio:16/11}.cgrid .shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
 .cs h4{font:700 17px var(--sans);margin:16px 0 4px}
 .cs p{margin:0;color:var(--mute);font-size:14.5px}
+.cgrid{row-gap:44px}.cs{display:flex;flex-direction:column}.csb{align-self:flex-start;margin-top:14px;padding:9px 16px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font:700 13.5px var(--sans);text-decoration:none;transition:.25s}.csb:hover{background:var(--gold);color:#000}
 .note{margin-top:34px;color:#6f6b63;font-size:13px}
 @media(min-width:901px){.feat.rev{grid-template-columns:1fr 1.5fr}}
 @media(max-width:900px){.feat{grid-template-columns:1fr}.feat.rev .shot{order:-1}.cgrid{grid-template-columns:1fr 1fr}}
@@ -228,51 +229,6 @@ section{scroll-margin-top:64px}
       </div>
     </div>
     <div class="cgrid" id="cgrid"></div>
-    <div class="feat" style="margin-top:28px">
-      <div class="fx rv"><div class="shot" data-full="img/p/p_fy1.webp"><img src="img/p/p_fy1.webp" alt="Портал команди" loading="lazy"></div>
-        <div class="gal two"><div class="g" data-full="img/p/p_fy2.webp"><img src="img/p/p_fy2.webp" alt="Картка працівника" loading="lazy"></div><div class="g" data-full="img/p/p_fy3.webp"><img src="img/p/p_fy3.webp" alt="Картки команди" loading="lazy"></div></div></div>
-      <div class="rv">
-        <h3>Портал команди</h3>
-        <p style="color:var(--mute);margin:0">Портал карток працівників для HRD, CEO і CFO торговельно-сервісної компанії: 60+ людей, 9 відділів, штат і аутсорс.</p>
-        <ul>
-          <li>Скільки коштує кожен відділ: вартість для компанії в ₴ і $ з податками</li>
-          <li>Картка працівника: Job offer, KPI, історія змін зарплати й посад, документи</li>
-          <li>Дні народження, випробувальні терміни і дані, яких бракує в реєстрі</li>
-          <li>Фірмовий стиль і мова бренду: HR-інструмент, яким хочеться користуватися</li>
-        </ul>
-        <p class="bval"><b>Що це дає бізнесу:</b> HRD, CEO і CFO ухвалюють рішення про зарплати й найм, бачачи повну вартість кожної людини та відділу.</p>
-        <div class="tagl"><b>60+ карток</b><b>₴ і $</b><b>історія з 2025 року</b></div>
-      </div>
-    </div>
-
-    <div class="feat" style="margin-top:28px">
-      <div class="shot rv" data-full="img/p/p_journey.webp"><img src="img/p/p_journey.webp" alt="HR-портал «Шлях працівника в компанії»" loading="lazy"></div>
-      <div class="rv">
-        <h3>Шлях працівника в компанії</h3>
-        <p style="color:var(--mute);margin:0">Інтерактивна візуалізація всіх HR-документів: від підбору до звільнення — в одному вікні.</p>
-        <ul>
-          <li>6 етапів шляху працівника і 26 процесів з шаблонами, формами та заявками</li>
-          <li>9 регламентів та інструкцій прямо в розділах і 8 інфографік — кожен процес на одній сторінці</li>
-          <li>Режими «Я працівник» і «Я керівник», пошук по всіх документах, статуси «на погодженні» та «в розробці»</li>
-        </ul>
-        <p class="bval"><b>Що це дає бізнесу:</b> працівник і керівник самі знаходять потрібний регламент чи форму, а HR не відповідає на однакові запитання.</p>
-        <a class="btn" href="journey.html" style="margin-top:22px">Відкрити демо «Шлях працівника» →</a>
-      </div>
-    </div>
-    <div class="feat" style="margin-top:28px">
-      <div class="shot rv" data-full="img/p/p_request.webp"><img src="img/p/p_request.webp" alt="HR-інструмент «Заявка на підбір персоналу»" loading="lazy"></div>
-      <div class="rv">
-        <h3>Заявка на підбір персоналу</h3>
-        <p style="color:var(--mute);margin:0">Онлайн-форма для керівників: заповнив — отримав стандартизовану заявку у Word.</p>
-        <ul>
-          <li>6 розділів: посада, обов’язки, вимоги, умови та бюджет, відрядження, погодження</li>
-          <li>Індикатор заповнення, обов’язкові поля, автозбереження чернетки</li>
-          <li>Готовий документ DOCX з блоком підписів — за один клік</li>
-        </ul>
-        <p class="bval"><b>Що це дає бізнесу:</b> рекрутер одразу отримує повну заявку з бюджетом і задачами на випробувальний — без уточнень і переписок, пошук стартує швидше.</p>
-        <a class="btn" href="request.html" style="margin-top:22px">Спробувати форму заявки →</a>
-      </div>
-    </div>
     <p class="note rv">Інтерфейси показано на знеособлених даних: імена, прізвища, підрозділи, суми й назви компаній змінено, персональні дані не розголошуються.</p>
   </div>
 </section>
@@ -576,9 +532,12 @@ document.querySelectorAll('.pj').forEach(a=>a.href=PJ);
 const cases=[
  ['p_payroll','Портал заробітної плати','Нарахування й відомості по 4 напрямах, способи виплати, історія та погодження. Суми приховані до кліку.'],
  ['p_treemap','Карта вартості персоналу','Куди йде ФОП: наочно для CEO та CFO за 5 секунд.'],
- ['p_map','«Шлях працівника»','Інтерактивна карта від найму до звільнення з документами на кожному кроці.']
+ ['p_map','«Шлях працівника»','Інтерактивна карта від найму до звільнення з документами на кожному кроці.'],
+ ['p_fy1','Портал команди','Картки працівників для HRD, CEO і CFO: вартість кожного відділу в ₴ і $, KPI, історія зарплат і посад.'],
+ ['p_journey','Шлях працівника в компанії','Усі HR-документи в одному вікні: 6 етапів, 26 процесів, регламенти, шаблони та форми.','journey.html','Відкрити демо →'],
+ ['p_request','Заявка на підбір персоналу','Керівник заповнює онлайн-форму і за один клік отримує стандартизовану заявку у Word.','request.html','Спробувати форму →']
 ];
-document.getElementById('cgrid').innerHTML=cases.map(([f,t,d])=>`<div class="cs rv"><div class="shot" data-full="img/p/${f}.webp"><img src="img/p/${f}.webp" alt="${t}" loading="lazy"></div><h4>${t}</h4><p>${d}</p></div>`).join('');
+document.getElementById('cgrid').innerHTML=cases.map(([f,t,d,h,l])=>`<div class="cs rv"><div class="shot" data-full="img/p/${f}.webp"><img src="img/p/${f}.webp" alt="${t}" loading="lazy"></div><h4>${t}</h4><p>${d}</p>${h?`<a class="csb" href="${h}">${l}</a>`:''}</div>`).join('');
 
 const jobs=[
  {t:'HR Director',co:'Промисловий холдинг і група компаній (NDA)',yr:'2026 – дотепер',w:['HR-портал для CEO/CFO','портал заробітної плати','HR-регламенти'],li:['Будую HR-функцію холдингу: оргструктура, штатний розпис, ФОП і бюджет персоналу за напрямами.','Створив єдиний HR-портал «Людський капітал»: реєстр працівників, карта вартості, черга погоджень, випробувальні терміни.','Запустив портал заробітної плати з автоматичним формуванням відомостей і карток працівників.','Розробив пакет HR-регламентів: адаптація та випробувальний термін, штатний розпис, затвердження й виплата ЗП.','Впровадив AI-інструменти в щоденну роботу HR.']},
